@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Si utiliza esta aplicación, cítela con estos datos."
+title: "ANONIMIZA · Sustitución de datos sensibles en documentos"
+version: "0.3.1 beta"
+type: software
+authors:
+  - family-names: "Barrera Anglada"
+    given-names: "Manuel"
+    orcid: "https://orcid.org/0009-0000-8891-7021"
+doi: "10.5281/zenodo.24650080"
+license: EUPL-1.2
+date-released: "2026-11-29"

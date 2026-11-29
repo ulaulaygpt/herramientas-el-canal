@@ -1,4 +1,4 @@
-# NORMALIZA 1.3.1 · Text and document normaliser
+# NORMALIZA 1.3.2 · Text and document normaliser
 
 Manuel Barrera Anglada · ORCID 0009-0000-8891-7021 · △ El Canal
 
@@ -9,8 +9,11 @@ Single-file HTML application that runs in the browser, with no installation, acc
 ## Limitations
 - It does not read scanned PDFs (no character recognition), password-protected PDFs or PDFs over 400 pages. DOC, RTF and ODP are not supported.
 - In PDFs, paragraphs, lists and tables are rebuilt from text positions and may contain errors. Images are omitted and some formatting may change: always check the result.
-- Automatically tested only on Chrome (Chromium) 153 on Linux. Not tested on Firefox, Safari, real mobile devices or old browsers.
+- Automated regression on Chrome 153 on Linux; the self-download and test document loading were also tested with the Firefox and WebKit engines on Linux. Not tested on real Firefox or Safari, real mobile devices or old browsers.
 - Provided without warranty.
+
+## Download and identity
+The button at the bottom of the app builds, inside the browser and offline, a file byte-identical to the published one (same SHA-256). It needs a browser with `DecompressionStream`. The “Acerca de” (About) panel shows authorship, ORCID, DOI, Zenodo record, licence, provenance and documentation links.
 
 ## Licence
 © 2026 Manuel Barrera Anglada. Licensed under the EUPL 1.2 (European Union Public Licence). Third-party components keep their own licences.

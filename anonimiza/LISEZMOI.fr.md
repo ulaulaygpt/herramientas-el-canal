@@ -1,4 +1,4 @@
-# ANONIMIZA 0.3.1 beta · Remplacement de données sensibles dans des documents
+# ANONIMIZA 0.3.2 beta · Remplacement de données sensibles dans des documents
 
 Manuel Barrera Anglada · ORCID 0009-0000-8891-7021 · △ El Canal
 
@@ -10,7 +10,10 @@ Aide locale qui remplace les données sensibles d'un document (PDF textuel, DOCX
 - Elle ne garantit pas l'anonymisation : le résultat est au mieux une pseudonymisation réversible ; des données peuvent échapper à la détection ou rester identifiables par le contexte. La relecture humaine est obligatoire.
 - Non testée sur des documents réels. La table de correspondance contient les données réelles et ne doit pas être partagée. Les noms de sortie sont toujours identiques : conservez chaque document avec sa table.
 - Elle ne lit pas les PDF numérisés, protégés par mot de passe ou de plus de 400 pages. DOC, RTF et ODP ne sont pas pris en charge ; les images sont omises.
-- Testée de manière automatisée uniquement avec Chrome (Chromium) 153 sous Linux. Version bêta, sans garantie.
+- Régression automatisée avec Chrome 153 sous Linux ; le téléchargement autonome et le chargement de documents de test ont été testés aussi avec les moteurs Firefox et WebKit sous Linux. Non testée avec les navigateurs Firefox ou Safari réels, de vrais appareils mobiles ni d'anciens navigateurs. Version bêta, sans garantie.
+
+## Téléchargement et identité
+Le bouton en bas de l’application génère, dans le navigateur et hors ligne, un fichier identique octet par octet au fichier publié (même SHA-256). Il faut un navigateur disposant de `DecompressionStream`. Le volet « Acerca de » (À propos) indique l’auteur, l’ORCID, le DOI, la notice Zenodo, la licence, la provenance et la documentation.
 
 ## Licence
 © 2026 Manuel Barrera Anglada. Sous licence EUPL 1.2 (licence publique de l'Union européenne). Les composants tiers conservent leurs propres licences.

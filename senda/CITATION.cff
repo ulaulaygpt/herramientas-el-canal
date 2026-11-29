@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Si utiliza esta aplicación, cítela con estos datos."
 title: "SENDA · Organizador de accesos y recursos"
-version: "0.6.0 beta"
+version: "0.6.1 beta"
 type: software
 authors:
   - family-names: "Barrera Anglada"

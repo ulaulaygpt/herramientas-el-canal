@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.6.1 beta (29/11/2026)
+Edición autónoma e identidad
+- Botón «Descargar esta aplicación (HTML)»: genera sin conexión una copia idéntica al archivo publicado.
+- Panel «Acerca de» ampliado: versión, autoría, ORCID, El Canal, DOI, publicación en Zenodo, licencia, procedencia, PTC y documentación.
+- Número de versión actualizado. Sin cambios en el procesamiento, en los formatos ni en los documentos que genera la aplicación.
+- Se añade `fuente/` con la plantilla y el guion de construcción.
+
 ## 0.6.0 beta (29/11/2026)
 Licencia
 - Esta edición se prepara para distribuirse con la EUPL 1.2: aviso en la cabecera y el pie de la aplicación, en el código fuente y en la documentación. Sin cambios de funcionamiento.

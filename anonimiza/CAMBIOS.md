@@ -1,5 +1,17 @@
 # Cambios
 
+## 0.3.2 beta (29/11/2026)
+Corrección de la exportación a PDF
+- El PDF salía en blanco: la regla de impresión ocultaba el bloque que contiene el resultado. Detectado por el titular; ocurría al menos desde la 0.3.0 beta publicada. Ahora se imprime el documento anonimizado completo.
+- En el PDF, los marcadores ya no dejan huecos antes de la puntuación.
+- No cambia la generación de Word, ODT ni HTML, ni la detección de datos.
+- Las pruebas anteriores solo comprobaban que el PDF no contuviera datos personales y no detectaron la página en blanco. Se añade una prueba que exige que aparezca el contenido.
+
+Edición autónoma e identidad
+- Botón «Descargar esta aplicación (HTML)»: genera sin conexión una copia idéntica al archivo publicado.
+- Panel «Acerca de» ampliado: versión, autoría, ORCID, El Canal, DOI, publicación en Zenodo, licencia, procedencia, PTC y documentación.
+- Número de versión actualizado. Aparte de la corrección del PDF, sin cambios en el procesamiento ni en los documentos que genera la aplicación.
+
 ## 0.3.1 beta (29/11/2026)
 Licencia
 - Esta edición se prepara para distribuirse con la EUPL 1.2: aviso en la cabecera y el pie de la aplicación, en el código fuente y en la documentación. Sin cambios de funcionamiento.

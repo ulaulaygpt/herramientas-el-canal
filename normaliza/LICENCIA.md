@@ -1,4 +1,4 @@
-# Licencia de NORMALIZA 1.3.1
+# Licencia de NORMALIZA 1.3.2
 
 © 2026 Manuel Barrera Anglada.
 

@@ -1,10 +1,10 @@
-# ANONIMIZA 0.3.1 beta
+# ANONIMIZA 0.3.2 beta
 
 Ayuda local para sustituir datos sensibles de un documento por marcadores (por ejemplo, [PERSONA_1]) antes de trabajar con él, y para recuperar después los datos reales.
 
 Autor y titular: Manuel Barrera Anglada · ORCID 0009-0000-8891-7021 · △ El Canal
 
-**Edición:** 0.3.1 beta, preparada el 29/11/2026. DOI 10.5281/zenodo.24650080 (reservado en Zenodo; se activa al publicarse el depósito).
+**Edición:** 0.3.2 beta, preparada el 29/11/2026. DOI 10.5281/zenodo.24650080 (reservado en Zenodo; se activa al publicarse el depósito).
 
 Otros idiomas: `README.en.md` (English) · `LISEZMOI.fr.md` (français).
 
@@ -33,8 +33,11 @@ El contenido se procesa dentro del navegador. La política de seguridad del arch
 ## Limitaciones
 - No lee PDF escaneados, ni PDF con contraseña, ni más de 400 páginas. No admite DOC, RTF ni ODP.
 - Las imágenes se omiten; pueden perderse formatos. En PDF la estructura se reconstruye y puede tener errores.
-- Probada de forma automatizada solo en Chrome (motor Chromium) 153 sobre Linux.
+- Regresión automatizada en Chrome 153 sobre Linux; la descarga autónoma y la carga de documentos de prueba se probaron además con los motores Firefox y WebKit en Linux. No probada en Firefox o Safari reales, móviles reales ni navegadores antiguos. Versión beta, sin garantía.
 - Se ofrece sin garantía.
+
+## Descarga e identidad
+Al pie de la aplicación, «Descargar esta aplicación (HTML)» genera dentro del navegador, sin conexión, un archivo idéntico byte a byte al publicado (mismo SHA-256). Requiere un navegador con `DecompressionStream`; si falta, la aplicación lo indica y no sustituye la descarga por «Guardar página», que podría incluir datos del usuario. En «Acerca de» figuran autoría, ORCID, DOI, publicación en Zenodo, El Canal, licencia, procedencia y documentación. El archivo ocupa más porque contiene una copia comprimida de sí mismo.
 
 ## Licencia
 © 2026 Manuel Barrera Anglada. Licencia cedida con arreglo a la EUPL 1.2. Ver `LICENCIA.md` y `AVISOS_TERCEROS.md`.

@@ -1,10 +1,10 @@
-# SENDA 0.6.0 beta
+# SENDA 0.6.1 beta
 
 Organizador de accesos y recursos. Reúne en una página los enlaces y archivos que una persona u organización usa a diario, ordenados por módulos y con buscador.
 
 Autor y titular: Manuel Barrera Anglada · ORCID 0009-0000-8891-7021 · △ El Canal
 
-**Edición:** 0.6.0 beta, preparada el 29/11/2026. DOI 10.5281/zenodo.24650071 (reservado en Zenodo; se activa al publicarse el depósito).
+**Edición:** 0.6.1 beta, preparada el 29/11/2026. DOI 10.5281/zenodo.24650071 (reservado en Zenodo; se activa al publicarse el depósito).
 
 Otros idiomas: `README.en.md` (English) · `LISEZMOI.fr.md` (français).
 
@@ -29,8 +29,12 @@ La página no envía datos ni carga recursos de Internet, y no incluye analític
 - El navegador puede impedir abrir enlaces `file://` desde la página según su configuración.
 - La importación desde HTML es aproximada.
 - Los enlaces iniciales pueden dejar de ser válidos con el tiempo (comprobados el 29/11/2026).
-- Probada de forma automatizada solo en Chrome (motor Chromium) 153 sobre Linux, con una carpeta simulada. No probada en Windows, unidades de red reales, otros navegadores ni móviles reales.
+- Regresión automatizada en Chrome 153 sobre Linux; la descarga autónoma se probó además con los motores Firefox y WebKit en Linux. No probada en Firefox o Safari reales, móviles reales ni navegadores antiguos. Carpeta simulada; no probada en Windows ni en unidades de red reales.
 - Beta. Se ofrece sin garantía de resultado.
+
+## Descarga e identidad
+Al pie de la aplicación, «Descargar esta aplicación (HTML)» genera dentro del navegador, sin conexión, un archivo idéntico byte a byte al publicado (mismo SHA-256). Requiere un navegador con `DecompressionStream`; si falta, la aplicación lo indica y no sustituye la descarga por «Guardar página», que podría incluir datos del usuario. En «Acerca de» figuran autoría, ORCID, DOI, publicación en Zenodo, El Canal, licencia, procedencia y documentación. El archivo ocupa más porque contiene una copia comprimida de sí mismo.
+La copia no incluye su listado de recursos: conserve aparte `recursos.json` y `recursos.js`.
 
 ## Licencia
 © 2026 Manuel Barrera Anglada. Licencia cedida con arreglo a la EUPL 1.2. Ver `LICENCIA.md`.

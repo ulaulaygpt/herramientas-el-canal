@@ -6,9 +6,9 @@ Tres aplicaciones independientes, de un solo archivo, que funcionan en el navega
 
 | Carpeta | Aplicación | Versión | Para qué sirve |
 |---|---|---|---|
-| `normaliza/` | NORMALIZA | 1.3.1 | Dar formato uniforme a textos y documentos |
-| `anonimiza/` | ANONIMIZA | 0.3.1 beta | Sustituir datos sensibles por marcadores, con revisión humana obligatoria (no garantiza la anonimización) |
-| `senda/` | SENDA | 0.6.0 beta | Organizar accesos y recursos |
+| `normaliza/` | NORMALIZA | 1.3.2 | Dar formato uniforme a textos y documentos |
+| `anonimiza/` | ANONIMIZA | 0.3.2 beta | Sustituir datos sensibles por marcadores, con revisión humana obligatoria (no garantiza la anonimización) |
+| `senda/` | SENDA | 0.6.1 beta | Organizar accesos y recursos |
 
 Cada carpeta contiene sus instrucciones (`LEEME.md`), cambios, pruebas, créditos, licencia y manifiesto SHA-256.
 

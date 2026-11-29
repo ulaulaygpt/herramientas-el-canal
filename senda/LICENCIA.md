@@ -1,4 +1,4 @@
-# Licencia de SENDA 0.6.0 beta
+# Licencia de SENDA 0.6.1 beta
 
 © 2026 Manuel Barrera Anglada.
 

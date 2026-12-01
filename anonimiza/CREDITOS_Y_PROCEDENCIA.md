@@ -18,4 +18,11 @@ El titular ha declarado que el código se ha hecho con asistencia de IA contrata
 - Corrección de la exportación a PDF: el titular detectó la página en blanco al probar la aplicación; Claude diagnosticó la causa, la corrigió y añadió la prueba de contenido.
 - Se parte de la edición 0.3.1 beta (SHA-256 de ANONIMIZA.html `2afb78d91c6c792f605ffaeb1006f8bd37d767caa7cee94c07b74bb4b947751e`).
 
-**PTC:** la declaración de esta edición se genera con validator.es sobre el archivo definitivo y lo acompaña como archivo aparte en el depósito (DOI 10.5281/zenodo.24650080).
+**Candidatas internas 0.4.0 a 0.4.3 (30/11/2026) y edición 0.5.0 beta (diciembre de 2026)**
+- Claude (Anthropic): código, perfiles lingüísticos y traducciones (galego, català, valencià, euskara y aranés), corpus sintéticos propios, pruebas automatizadas, empaquetado y documentación.
+- ChatGPT (OpenAI): definición de las misiones, dirección operativa y comprobaciones propias sobre las candidatas; sus resultados constan solo en la medida en que se hayan entregado como evidencia.
+- Manuel Barrera Anglada: iniciativa, requisitos, alcance, orden de lenguas, mantenimiento de la denominación beta y autorización de publicación.
+- Ninguna persona competente ha revisado las lenguas distintas del castellano.
+- Se parte de la edición 0.3.2 beta (SHA-256 `e44d1801bc0c90a39cc732c348dcb764b8f5b1d532530ebaa30019ff46f22799`).
+
+**PTC:** la declaración de esta edición se genera con validator.es sobre el archivo definitivo y lo acompaña como archivo aparte en el depósito. DOI de la obra: 10.5281/zenodo.24650079.

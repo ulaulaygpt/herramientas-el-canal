@@ -1,5 +1,55 @@
 # Cambios
 
+## 0.5.0 beta (diciembre de 2026) · edición multilingüe española
+Reúne el trabajo de las candidatas internas 0.4.0 a 0.4.3 y añade:
+- Sexta opción: aranés (perfil e interfaz propios, sin revisión de persona competente).
+- Los domicilios ya no arrastran importes, cantidades ni frases; domicilio rotulado sin número.
+- Campos separados de nombre y apellidos, también en tablas; ya no se oculta el rótulo en lugar del dato.
+- El nombre de pila o primer apellido de una persona ya identificada se oculta en menciones posteriores, con marcador propio.
+- Detección complementaria: los demás perfiles proponen candidatos para revisar; nunca sustituyen.
+- Rangos de portal («1-2») dentro del domicilio.
+
+## 0.4.3-beta candidata interna (30/11/2026, no publicada)
+- Tratamientos abreviados en minúscula y nombres en minúscula tras contexto identificativo; nombres desconocidos en minúscula solo como candidatos.
+- Nombres tras rótulo, rol o cópula («La interesada es…»), también fuera de los repertorios.
+- Domicilios administrativos en minúscula o tras «Domicilio»; piso, letra y código postal.
+- Separación de dos personas coordinadas con apellidos compartidos («Pedro y Luis Martín Rey»).
+- Panel de posibles datos sin ocultar: la persona usuaria decide; nada se sustituye solo.
+- Avisos de formas declinadas visibles y más sufijos en el perfil de euskera.
+
+## 0.4.2-beta candidata interna (30/11/2026, no publicada)
+- Catalán y valenciano autónomos sobre un recurso común. Resultado sin cambios en las pruebas respecto de 0.4.1.
+- Perfil e interfaz en euskera; motor con tratamientos pospuestos, declinación con raíz conocida y vías con el genérico detrás.
+- Denominación BETA visible; el texto inicial indica que requiere revisión humana.
+- Batería permanente de tratamientos y Unicode.
+
+## 0.4.1 candidata interna (30/11/2026, no publicada)
+- Cuatro opciones: Español, Galego, Català, Valencià. Perfil común catalán/valenciano y variante valenciana.
+- Mecanismo común de textos para cualquier idioma; se recuerda localmente el último idioma.
+- Apellidos compartidos con marcador de ambigüedad; palabras partidas, guiones invisibles y nombres cruzando párrafos; cortes por verbos y rótulos; topónimos comunes; apellidos que contienen formas jurídicas; aviso de posibles restos.
+- También cambia la detección en Español respecto de 0.4.0 (ver informe ANO-003).
+- Rendimiento en textos largos en mayúsculas.
+
+## 0.4.0 candidata interna (30/11/2026, no publicada)
+- Detección separada en motor universal, identificadores territoriales y perfiles lingüísticos de solo datos; anon_core.js pasa a generarse.
+- Primer perfil adicional: gallego (castellano + gallego, en ese orden).
+- Selector de interfaz Español/Galego; el perfil queda fijado al analizar y solo cambia si se pide.
+- Correcciones en castellano: «don», «doña», «dña.» en minúscula; una forma jurídica pegada y sin puntos cede ante una persona que la contenga.
+- Sin cambios: PDF.js, exportadores, marcadores, formato CSV y nombres de archivo. El HTML exportado declara el idioma del perfil.
+
+## 0.3.3 candidata interna (30/11/2026, no publicada)
+- anon_core.js: letras Unicode en nombres, empresas y correos; apóstrofo, punto volado, guion y d’/l’ internos; la palabra se toma entera.
+- Partículas (de, de la, da, do, dos, i, e, y, van, von, der…); hasta 16 palabras; en mayúsculas se mantiene el tope de 5 palabras de nombre.
+- Iniciales tras tratamiento.
+- Nombre sin tratamiento: el nombre de pila ya no tiene que ser la primera palabra. Se descarta si le precede una palabra de lugar o entidad (Universidad, Hospital, Calle, San…).
+- Dos personas unidas por y/e/i se separan cuando ambas tienen dos palabras o más.
+- Propagación y términos manuales: cualquier variante acentuada de cada letra.
+- Si un nombre invade una empresa o domicilio, se conserva como persona la parte anterior.
+- anon_ui.js: el texto se normaliza a NFC y después se busca (la salida queda en NFC).
+- plantilla.html: identificación como candidata interna, sin DOI ni PTC propios.
+- Sin cambios: lector PDF, PDF.js, construcción, exportadores, marcadores, formato CSV, disposición de la interfaz.
+
+
 ## 0.3.2 beta (29/11/2026)
 Corrección de la exportación a PDF
 - El PDF salía en blanco: la regla de impresión ocultaba el bloque que contiene el resultado. Detectado por el titular; ocurría al menos desde la 0.3.0 beta publicada. Ahora se imprime el documento anonimizado completo.

@@ -1,11 +1,11 @@
 <!doctype html>
 <!--
-  ANONIMIZA 0.3.2 beta
+  ANONIMIZA 0.5.0-beta
   © 2026 Manuel Barrera Anglada (ORCID 0009-0000-8891-7021)
   Licencia cedida con arreglo a la EUPL 1.2. SPDX-License-Identifier: EUPL-1.2
   Texto: https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12
   Los componentes de terceros incluidos conservan sus propias licencias.
---><html lang="es"><head><meta charset="utf-8"><meta name="author" content="Manuel Barrera Anglada · ORCID: 0009-0000-8891-7021 · △ El Canal"><!-- Autor: Manuel Barrera Anglada · ORCID: 0009-0000-8891-7021 · △ El Canal --><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="generator" content="ANONIMIZA 0.3.2 beta"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;none&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><title>ANONIMIZA · Anonimizador local de documentos</title><style>
+--><html lang="es"><head><meta charset="utf-8"><meta name="author" content="Manuel Barrera Anglada · ORCID: 0009-0000-8891-7021 · △ El Canal"><!-- Autor: Manuel Barrera Anglada · ORCID: 0009-0000-8891-7021 · △ El Canal --><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="generator" content="ANONIMIZA 0.5.0-beta"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;none&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><title>ANONIMIZA · Anonimizador local de documentos</title><style>
 :root{--ink:#14283B;--ink-2:#44586B;--ink-3:#586A7C;--bg:#F5F3EE;--card:#fff;--line:#DAE2EA;--line-2:#EAEFF4;--navy-8:#12263F;--navy-9:#0F2237;--primary:#1F4E79;--primary-d:#163A5C;--primary-t:#E8EEF5;--amb:#D9B35A;--amber:#B08D3C;--warn-bg:#FFF3D6;--warn-line:#EBCB84;--warn:#7A4E00;--ok:#17653A;--radius:14px;--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--font-d:Georgia,Cambria,"Source Serif 4","Liberation Serif","Times New Roman",serif;color-scheme:light}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
@@ -71,7 +71,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font
 #ec-pie small{display:block;margin-top:3px;color:#9FB0C2;font-size:12px}
 @media(max-width:640px){#ec-bar{padding:0 6px;gap:4px}#ec-bar .ec-marca{margin:0 4px 0 6px}}
 @media print{#ec-bar,#ec-pie{display:none!important}}
-#dropMsg{overflow-wrap:anywhere}</style></head><body><div id="ec-bar" role="navigation" aria-label="El Canal"><span class="ec-marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 20H3Z"/></svg><span class="ec-nom">EL CANAL</span></span><a href="https://elcanal.es/herramientas/" target="_blank" rel="noopener noreferrer">Herramientas de El Canal</a></div><a class="skip" href="#contenido">Ir al contenido</a><header class="hero"><div class="hero-in"><div class="topbar"><div class="brand"><svg class="logo" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M14 13H42"/><path d="M14 24H42"/><path d="M14 35H42"/><circle cx="7" cy="24" r="3.5" fill="#D9B35A" stroke="none"/></svg><div><h1>ANONIMIZA</h1><p>Anonimizador local de documentos para trabajar con IA · beta 0.3.2</p></div></div></div></div></header><main id="contenido" class="shell"><p class="intro">Elige o arrastra un PDF, DOCX u ODT (o pega el texto) y pulsa <strong>Anonimizar</strong>. Verás el resultado, podrás corregirlo y después descargarlo. Es una ayuda, <strong>no una garantía de anonimización</strong>. Todo ocurre en tu navegador; nada se envía a ningún servidor.</p><section class="normalize-shell" aria-label="Normalizador de texto">
+#dropMsg{overflow-wrap:anywhere}
+#ec-idioma{margin-left:auto;align-self:flex-start;width:auto;padding:4px 8px;font:inherit;font-size:.85rem;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:6px;cursor:pointer}#ec-idioma option{color:#0F2237;background:#fff}
+#anonPerfilAviso{margin:0 0 12px}
+@media print{#ec-idioma{display:none}}</style></head><body><div id="ec-bar" role="navigation" aria-label="El Canal"><span class="ec-marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 20H3Z"/></svg><span class="ec-nom">EL CANAL</span></span><a href="https://elcanal.es/herramientas/" target="_blank" rel="noopener noreferrer">Herramientas de El Canal</a></div><a class="skip" href="#contenido">Ir al contenido</a><header class="hero"><div class="hero-in"><div class="topbar"><div class="brand"><svg class="logo" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M14 13H42"/><path d="M14 24H42"/><path d="M14 35H42"/><circle cx="7" cy="24" r="3.5" fill="#D9B35A" stroke="none"/></svg><div><h1>ANONIMIZA</h1><p>Anonimizador local de documentos para trabajar con IA · BETA · versión 0.5.0-beta</p></div></div><select id="ec-idioma" aria-label="Idioma"><option value="es" lang="es">Español</option></select></div></div></header><main id="contenido" class="shell"><p class="intro">Elige o arrastra un PDF, DOCX u ODT (o pega el texto) y pulsa <strong>Anonimizar</strong>. Verás el resultado, podrás corregirlo y después descargarlo. Es una ayuda que requiere revisión humana, <strong>no una garantía de anonimización</strong>. Todo ocurre en tu navegador; nada se envía a ningún servidor.</p><section class="normalize-shell" aria-label="Normalizador de texto">
 <div class="panel"><h2 style="margin-top:0">Documento que quieres anonimizar</h2>
 <div id="drop" tabindex="0" role="textbox" aria-label="Zona donde pegar el texto" aria-multiline="true"><strong>Pega aquí tu texto (Ctrl+V)</strong><span id="dropMsg">O arrastra un documento (.odt, .docx, .pdf, .txt, .html). Se lee en tu navegador; no se sube a ningún servidor.</span><br><button id="pick" class="btn" type="button">Elegir un documento…</button><input id="filePick" type="file" hidden></div><button id="anonGo" class="btn primary" type="button" disabled>Anonimizar</button>
 <div class="bar"><button id="copy" class="btn primary" type="button" disabled style="display:none">Copiar con formato uniforme</button><button id="copyPlain" class="btn" type="button" disabled style="display:none">Copiar texto limpio</button><button id="clear" class="btn" type="button" disabled>Limpiar</button></div>
@@ -111,7 +114,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font
 <label class="chk"><input id="trailP" type="checkbox"> Añadir un párrafo vacío si termina en tabla</label>
 </details>
 <div class="actions"><button class="btn" id="reset" type="button">Restablecer</button></div>
-<p class="note">El texto no se envía a ningún servidor. Solo se guarda en este navegador la preferencia de formato.</p>
+<p class="note">El texto no se envía a ningún servidor. En este navegador solo se guardan las preferencias de formato y de idioma.</p>
 </aside>
 </details></section></main><!--@PDFJS@-->
 <script>
@@ -683,22 +686,22 @@ function render(){
   if (!has){ ANON.go = false; ANON.manual = []; ANON.ignore = {}; ANON.entries = []; anRenderPanel(); return; }
   var res;
   try { res = normalizeHTML(state.raw, state.text, readCfg()); }
-  catch(e){ $('warns').innerHTML = ''; var w = document.createElement('div'); w.className = 'warn'; w.textContent = 'No se pudo procesar el contenido: ' + e.message; $('warns').appendChild(w); return; }
+  catch(e){ $('warns').innerHTML = ''; var w = document.createElement('div'); w.className = 'warn'; w.textContent = anT('No se pudo procesar el contenido: {e}', {e: e.message}); $('warns').appendChild(w); return; }
   res.html = anonApply(res.html); state.html = res.html;
-  $('preview').innerHTML = res.html || '<span style="color:#667;font-family:system-ui,sans-serif">No se ha encontrado contenido de texto.</span>';
+  $('preview').innerHTML = res.html || '<span style="color:#667;font-family:system-ui,sans-serif">' + anT('No se ha encontrado contenido de texto.') + '</span>';
   anMark(); state.plain = $('preview').innerText || '';
   $('code').value = res.html;
   var s = res.stats, chips = [];
-  chips.push(s.paras + ' párrafo' + (s.paras === 1 ? '' : 's'));
-  if (s.lists) chips.push(s.lists + ' lista' + (s.lists === 1 ? '' : 's'));
-  if (s.tables) chips.push(s.tables + ' tabla' + (s.tables === 1 ? '' : 's'));
+  chips.push(anN(s.paras, '{n} párrafo', '{n} párrafos'));
+  if (s.lists) chips.push(anN(s.lists, '{n} lista', '{n} listas'));
+  if (s.tables) chips.push(anN(s.tables, '{n} tabla', '{n} tablas'));
   $('chips').innerHTML = '';
   chips.forEach(function(c){ var sp = document.createElement('span'); sp.className = 'chip'; sp.textContent = c; $('chips').appendChild(sp); });
   var warns = [];
-  if (s.images) warns.push('Se han omitido ' + s.images + ' imagen' + (s.images === 1 ? '' : 'es') + '.');
-  if (s.merged && readCfg().keepMerge) warns.push('Hay ' + s.merged + ' celda' + (s.merged === 1 ? '' : 's') + ' combinada' + (s.merged === 1 ? '' : 's') + ': comprueba la tabla en el editor de destino.');
-  if (s.merged && !readCfg().keepMerge) warns.push('Las celdas combinadas se han separado en celdas individuales.');
-  if (s.nested) warns.push('Hay tablas dentro de tablas: revísalas con atención.');
+  if (s.images) warns.push(anN(s.images, 'Se han omitido {n} imagen.', 'Se han omitido {n} imagenes.'));
+  if (s.merged && readCfg().keepMerge) warns.push(anN(s.merged, 'Hay {n} celda combinada: comprueba la tabla en el editor de destino.', 'Hay {n} celdas combinadas: comprueba la tabla en el editor de destino.'));
+  if (s.merged && !readCfg().keepMerge) warns.push(anT('Las celdas combinadas se han separado en celdas individuales.'));
+  if (s.nested) warns.push(anT('Hay tablas dentro de tablas: revísalas con atención.'));
   if (state.extra) state.extra.forEach(function(m){ warns.push(m); });
   ANON.warns.forEach(function(m){ warns.push(m); });
   var wb = $('warns'); wb.innerHTML = '';
@@ -714,9 +717,9 @@ function onPaste(e){
   anOlvidar(); state.src = '';
   state.pdf = null; state.extra = null; state.raw = cd.getData('text/html') || '';
   state.text = cd.getData('text/plain') || '';
-  $('dropMsg').textContent = 'Contenido pegado. Puedes pegar otro texto para sustituirlo.';
+  anDrop(anM('Contenido pegado. Puedes pegar otro texto para sustituirlo.'));
   render();
-  toast('Texto normalizado');
+  toast(anT('Texto normalizado'));
 }
 
 function legacyCopy(html, plain){
@@ -749,7 +752,7 @@ async function doCopy(){
       ok = true;
     } catch(e){}
   }
-  toast(ok ? 'Copiado con formato. Pégalo donde lo necesites.' : 'No se pudo copiar. Selecciona la vista previa y pulsa Ctrl+C');
+  toast(anT(ok ? 'Copiado con formato. Pégalo donde lo necesites.' : 'No se pudo copiar. Selecciona la vista previa y pulsa Ctrl+C'));
 }
 
 function setTab(code){
@@ -762,9 +765,9 @@ document.addEventListener('paste', onPaste);
 $('copy').addEventListener('click', doCopy);
 $('clear').addEventListener('click', function(){
   state.raw = ''; state.text = ''; state.html = ''; state.pdf = null; state.extra = null;
-  $('preview').innerHTML = '<span style="color:#667;font-family:system-ui,sans-serif">El resultado aparecerá aquí.</span>';
+  $('preview').innerHTML = '<span style="color:#667;font-family:system-ui,sans-serif">' + anT('El resultado aparecerá aquí.') + '</span>';
   $('code').value = ''; $('chips').innerHTML = ''; $('warns').innerHTML = ''; anOlvidar(); anRenderPanel();
-  $('dropMsg').textContent = 'Pega texto de cualquier aplicación, documento o página web.';
+  anDrop(anM('Pega texto de cualquier aplicación, documento o página web.'));
   $('copy').disabled = true; $('copyPlain').disabled = true; $('clear').disabled = true;
 });
 $('tabPrev').addEventListener('click', function(){ setTab(false); });
@@ -786,7 +789,7 @@ var PRESETS = {
  documento:{font:'Arial',size:'12',lh:'1.5',align:'justify',indent:'0',mb:'6',tsize:'11',respect:true,dropEmpty:true,nbsp:true,colors:false,keepML:false,keepMerge:true,widths:'prop',trailP:false},
  resolucion:{font:'Arial',size:'12',lh:'1.5',align:'justify',indent:'1',mb:'6',tsize:'11',respect:true,dropEmpty:true,nbsp:true,colors:false,keepML:false,keepMerge:true,widths:'prop',trailP:false}
 };
-function pasteAsPlain(text){ anOlvidar(); state.pdf=null;state.extra=null;state.src='';state.raw='';state.text=String(text||'');$('dropMsg').textContent='Contenido recibido; revisa el resultado.';render(); }
+function pasteAsPlain(text){ anOlvidar(); state.pdf=null;state.extra=null;state.src='';state.raw='';state.text=String(text||'');anDrop(anM('Contenido recibido; revisa el resultado.'));render(); }
 $('preset').addEventListener('change',function(){
  var p=this.value;
  if(PRESETS[p]){applyCfg(PRESETS[p]);saveCfg();render();}
@@ -799,7 +802,7 @@ $('copyPlain').addEventListener('click',async function(){
  if(!ok){try{
  var t=document.createElement('textarea');t.value=state.plain;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove();
  }catch(e){}}
- toast(ok?'Texto limpio copiado.':'No se pudo copiar automáticamente; selecciona el resultado.');
+ toast(anT(ok?'Texto limpio copiado.':'No se pudo copiar automáticamente; selecciona el resultado.'));
 });
 $('reset').addEventListener('click',function(){ $('preset').value='resolucion'; });
 var cfgStart={}; try{cfgStart=JSON.parse(localStorage.getItem('anonimiza-config-v1')||'{}')}catch(e){}
@@ -846,14 +849,14 @@ function dxZip(files){
   return new Blob(parts.concat(cen, [new Uint8Array(e.buffer)]));
 }
 async function dxInflate(d){
-  if (typeof DecompressionStream === 'undefined') throw new Error('Tu navegador no puede abrir este tipo de archivo. Actualízalo o usa Chrome, Edge, Firefox o Safari recientes.');
+  if (typeof DecompressionStream === 'undefined') throw new Error(anT('Tu navegador no puede abrir este tipo de archivo. Actualízalo o usa Chrome, Edge, Firefox o Safari recientes.'));
   var s = new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
   return new Uint8Array(await new Response(s).arrayBuffer());
 }
 async function dxUnzip(buf){
   var u8 = new Uint8Array(buf), dv = new DataView(buf), i = u8.length - 22;
   while (i >= 0 && dv.getUint32(i, true) !== 0x06054b50) i--;
-  if (i < 0) throw new Error('El archivo no es un documento válido (no se reconoce como ZIP).');
+  if (i < 0) throw new Error(anT('El archivo no es un documento válido (no se reconoce como ZIP).'));
   var n = dv.getUint16(i + 10, true), p = dv.getUint32(i + 16, true), files = {}, k;
   for (k = 0; k < n; k++){
     if (dv.getUint32(p, true) !== 0x02014b50) break;
@@ -872,12 +875,12 @@ async function dxEntry(zip, name){
   var b;
   if (f.method === 0) b = f.data;
   else if (f.method === 8) b = await dxInflate(f.data);
-  else throw new Error('El documento usa una compresión no admitida.');
+  else throw new Error(anT('El documento usa una compresión no admitida.'));
   return new TextDecoder('utf-8').decode(b);
 }
 function dxXml(str){
   var d = new DOMParser().parseFromString(str, 'application/xml');
-  if (d.getElementsByTagName('parsererror').length) throw new Error('El contenido interno del documento no es válido.');
+  if (d.getElementsByTagName('parsererror').length) throw new Error(anT('El contenido interno del documento no es válido.'));
   return d;
 }
 function dxKids(el){ var r = [], c = el && el.firstChild; while (c){ if (c.nodeType === 1) r.push(c); c = c.nextSibling; } return r; }
@@ -935,7 +938,7 @@ function dxOdt2html(cDoc, sDoc){
   }
   var root = dxMk('div');
   var body = cDoc.getElementsByTagName('office:text')[0];
-  if (!body) throw new Error('No se ha encontrado texto en el documento ODT.');
+  if (!body) throw new Error(anT('No se ha encontrado texto en el documento ODT.'));
 
   function inline(node, parent){
     var c = node.firstChild;
@@ -1099,7 +1102,7 @@ function dxDocx2html(dDoc, sDoc, nDoc){
   }
   var root = dxMk('div');
   var body = dDoc.getElementsByTagName('w:body')[0];
-  if (!body) throw new Error('No se ha encontrado texto en el documento DOCX.');
+  if (!body) throw new Error(anT('No se ha encontrado texto en el documento DOCX.'));
 
   function runs(node, parent, base){
     dxKids(node).forEach(function(c){
@@ -1252,13 +1255,13 @@ async function dxLoadFile(file){
   if (ext === 'odt' || ext === 'ott'){
     zip = await dxUnzip(buf);
     a = await dxEntry(zip, 'content.xml');
-    if (!a) throw new Error('El archivo no parece un documento ODT.');
+    if (!a) throw new Error(anT('El archivo no parece un documento ODT.'));
     b = await dxEntry(zip, 'styles.xml');
     html = dxOdt2html(dxXml(a), b ? dxXml(b) : null);
   } else if (ext === 'docx' || ext === 'dotx'){
     zip = await dxUnzip(buf);
     a = await dxEntry(zip, 'word/document.xml');
-    if (!a) throw new Error('El archivo no parece un documento DOCX.');
+    if (!a) throw new Error(anT('El archivo no parece un documento DOCX.'));
     b = await dxEntry(zip, 'word/styles.xml'); c = await dxEntry(zip, 'word/numbering.xml');
     html = dxDocx2html(dxXml(a), b ? dxXml(b) : null, c ? dxXml(c) : null);
   } else if (/^(txt|text|md|csv)$/.test(ext)){
@@ -1268,15 +1271,15 @@ async function dxLoadFile(file){
   } else if (ext === 'pdf'){
     return await dxLoadPdf(buf, name);
   } else if (ext === 'doc' || ext === 'rtf' || ext === 'odp'){
-    throw new Error('Este formato aún no se puede leer. Guárdalo antes como ODT, DOCX o TXT.');
+    throw new Error(anT('Este formato aún no se puede leer. Guárdalo antes como ODT, DOCX o TXT.'));
   } else {
-    throw new Error('Formato no admitido. Usa ODT, DOCX, PDF, TXT o HTML.');
+    throw new Error(anT('Formato no admitido. Usa ODT, DOCX, PDF, TXT o HTML.'));
   }
-  if (!/\S/.test(html.replace(/<[^>]*>/g, '')) && !/\S/.test(text) && !/<img/i.test(html)) throw new Error('No he encontrado texto en ese documento.');
+  if (!/\S/.test(html.replace(/<[^>]*>/g, '')) && !/\S/.test(text) && !/<img/i.test(html)) throw new Error(anT('No he encontrado texto en ese documento.'));
   anOlvidar(); state.raw = html; state.text = text; state.src = name; state.pdf = null; state.extra = null;
-  $('dropMsg').textContent = 'Documento cargado: ' + name + '. Puedes cargar otro para sustituirlo.';
+  anDrop(anM('Documento cargado: {nombre}. Puedes cargar otro para sustituirlo.', {nombre: name}));
   render();
-  toast('Documento normalizado');
+  toast(anT('Documento normalizado'));
 }
 
 /* ---------- v1.1: escribir documentos (ODT, DOCX, TXT, HTML, PDF) ---------- */
@@ -1653,19 +1656,19 @@ function dxSave(blob, name){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
 }
 function dxDownload(fmt){
-  if (!state.html){ toast('Primero carga o pega un texto.'); return; }
+  if (!state.html){ toast(anT('Primero carga o pega un texto.')); return; }
   var cfg = readCfg(), base = dxBase();
   try {
     if (fmt === 'txt') dxSave(new Blob([state.plain.replace(/\r?\n/g, '\r\n')], {type: 'text/plain;charset=utf-8'}), base + '.txt');
-    else if (fmt === 'html') dxSave(new Blob(['<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><title>' + dxX(base) + '</title></head><body>\n' + state.html + '\n</body></html>'], {type: 'text/html;charset=utf-8'}), base + '.html');
+    else if (fmt === 'html') dxSave(new Blob(['<!doctype html>\n<html lang="' + AN_LANG[ANON.perfil || 'es'] + '"><head><meta charset="utf-8"><title>' + dxX(base) + '</title></head><body>\n' + state.html + '\n</body></html>'], {type: 'text/html;charset=utf-8'}), base + '.html');
     else if (fmt === 'pdf'){ setTab(false); window.print(); return; }
     else {
       var doc = new DOMParser().parseFromString('<body>' + state.html + '</body>', 'text/html');
       var blob = fmt === 'odt' ? dxToOdt(doc.body, cfg) : dxToDocx(doc.body, cfg);
       dxSave(new Blob([blob], {type: fmt === 'odt' ? 'application/vnd.oasis.opendocument.text' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}), base + '.' + fmt);
     }
-    toast('Descargado ' + base + '.' + fmt);
-  } catch(e){ toast('No se pudo crear el archivo: ' + e.message); }
+    toast(anT('Descargado {nombre}', {nombre: base + '.' + fmt}));
+  } catch(e){ toast(anT('No se pudo crear el archivo: {e}', {e: e.message})); }
 }
 
 /* ---------- v1.1: interfaz de documentos ---------- */
@@ -1701,11 +1704,11 @@ $('clear').addEventListener('click', function(){
 
 $('drop').focus();
 })();
-</script><footer class="footer">ANONIMIZA <span class="tri2" aria-hidden="true">△</span> · Todo se procesa en tu navegador; el texto y los documentos no se envían a ningún servidor. Incluye PDF.js (Mozilla, licencia Apache 2.0) y otros componentes de terceros, con sus avisos dentro del propio archivo. <a href="https://elcanal.es/herramientas/" target="_blank" rel="noopener noreferrer">Herramientas de El Canal</a></footer><footer id="ec-pie"><b><span class="ec-tri" aria-hidden="true">△</span>Manuel Barrera Anglada · El Canal</b><small>Edición pública 29/11/2026 · ANONIMIZA beta 0.3.2</small><small>© 2026 Manuel Barrera Anglada · <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12" target="_blank" rel="noopener noreferrer" style="color:inherit">Licencia cedida con arreglo a la EUPL 1.2</a></small><p style="margin:0"><button type="button" id="ec-bajar">Descargar esta aplicación (HTML)</button><span id="ec-bajar-msg" role="status"></span></p><details id="ec-acerca" style="max-width:760px;margin:10px auto 0;text-align:left;font-size:12px;overflow-wrap:anywhere"><summary style="cursor:pointer;text-align:center;padding:8px">Acerca de ANONIMIZA: identidad, DOI, licencia y procedencia</summary><p><b>ANONIMIZA 0.3.2 beta</b> · © 2026 Manuel Barrera Anglada.<br>ORCID: <a href="https://orcid.org/0009-0000-8891-7021" target="_blank" rel="noopener noreferrer">0009-0000-8891-7021</a><br>El Canal: <a href="https://elcanal.es/" target="_blank" rel="noopener noreferrer">https://elcanal.es/</a></p><p>DOI de esta edición: <a href="https://doi.org/10.5281/zenodo.24650080" target="_blank" rel="noopener noreferrer">10.5281/zenodo.24650080</a><br>Publicación en Zenodo: <a href="https://zenodo.org/records/24650080" target="_blank" rel="noopener noreferrer">https://zenodo.org/records/24650080</a><br>El DOI y la publicación funcionan una vez publicado el depósito en Zenodo. Los enlaces externos necesitan conexión; la aplicación, no.</p><p>Licencia cedida con arreglo a la <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12" target="_blank" rel="noopener noreferrer">EUPL 1.2</a> (SPDX: EUPL-1.2). Los componentes de terceros incluidos (PDF.js y los que incorpora) conservan sus propias licencias, cuyos avisos van dentro de este archivo. Sin garantía.</p><p><b>Procedencia.</b> Edición 0.3.2 beta, preparada el 29/11/2026 a partir de la 0.3.1 beta. Dirección humana del proyecto: Manuel Barrera Anglada (iniciativa, requisitos, decisiones y aceptación). Asistencia de inteligencia artificial: Claude (Anthropic) en el desarrollo y las pruebas del código; ChatGPT (OpenAI) en la definición conceptual y la revisión. Los sistemas de IA no figuran como autores.</p><p><b>PTC y documentación.</b> La declaración PTC de participación humano-IA, las instrucciones, los cambios, las pruebas, el archivo ro-crate-metadata.json y los manifiestos SHA-256 se distribuyen aparte, en el depósito de Zenodo de esta edición. Código y documentación: <a href="https://github.com/ulaulaygpt/herramientas-el-canal/tree/main/anonimiza" target="_blank" rel="noopener noreferrer">https://github.com/ulaulaygpt/herramientas-el-canal/tree/main/anonimiza</a>. Para comprobar que un archivo es esta edición, compare su SHA-256 con el publicado en el depósito.</p><p><b>Copia propia.</b> El botón de descarga genera ANONIMIZA.html dentro del navegador, sin conexión. La copia descargada es la aplicación tal como se publicó: no incluye los textos ni documentos que usted haya abierto.</p></details></footer><style id="ec-id-css">#ec-pie a{color:#E7EEF5;text-decoration:underline}#ec-bajar{font:600 13px/1.2 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;margin-top:10px;min-height:40px;padding:9px 16px;border:1px solid #D9B35A;border-radius:9px;background:transparent;color:#fff;cursor:pointer}#ec-bajar:hover,#ec-bajar:focus-visible{background:#1A3556}#ec-bajar-msg{display:block;font-size:12px;margin-top:5px}#ec-acerca p{margin:8px 0}</style><script type="text/plain" id="ec-copia"></script><script id="ec-bajar-js">(function(){
+</script><footer class="footer">ANONIMIZA <span class="tri2" aria-hidden="true">△</span> · Todo se procesa en tu navegador; el texto y los documentos no se envían a ningún servidor. Incluye PDF.js (Mozilla, licencia Apache 2.0) y otros componentes de terceros, con sus avisos dentro del propio archivo. <a href="https://elcanal.es/herramientas/" target="_blank" rel="noopener noreferrer">Herramientas de El Canal</a></footer><footer id="ec-pie"><b><span class="ec-tri" aria-hidden="true">△</span>Manuel Barrera Anglada · El Canal</b><small>ANONIMIZA 0.5.0-beta · diciembre de 2026</small><small>© 2026 Manuel Barrera Anglada · <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12" target="_blank" rel="noopener noreferrer" style="color:inherit">Licencia cedida con arreglo a la EUPL 1.2</a></small><p style="margin:0"><button type="button" id="ec-bajar">Descargar esta aplicación (HTML)</button><span id="ec-bajar-msg" role="status"></span></p><details id="ec-acerca" style="max-width:760px;margin:10px auto 0;text-align:left;font-size:12px;overflow-wrap:anywhere"><summary style="cursor:pointer;text-align:center;padding:8px">Acerca de ANONIMIZA: identidad, DOI, licencia y procedencia</summary><p><b>ANONIMIZA 0.5.0-beta</b> · © 2026 Manuel Barrera Anglada.<br>ORCID: <a href="https://orcid.org/0009-0000-8891-7021" target="_blank" rel="noopener noreferrer">0009-0000-8891-7021</a><br>El Canal: <a href="https://elcanal.es/" target="_blank" rel="noopener noreferrer">https://elcanal.es/</a></p><p>DOI de ANONIMIZA (reúne todas las versiones): <a href="https://doi.org/10.5281/zenodo.24650079" target="_blank" rel="noopener noreferrer">10.5281/zenodo.24650079</a><br>Publicación en Zenodo: <a href="https://zenodo.org/records/24650079" target="_blank" rel="noopener noreferrer">https://zenodo.org/records/24650079</a><br>Los enlaces externos necesitan conexión; la aplicación, no.</p><p>Licencia cedida con arreglo a la <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12" target="_blank" rel="noopener noreferrer">EUPL 1.2</a> (SPDX: EUPL-1.2). Los componentes de terceros incluidos (PDF.js y los que incorpora) conservan sus propias licencias, cuyos avisos van dentro de este archivo. Sin garantía.</p><p><b>Procedencia.</b> Versión 0.5.0-beta, preparada en diciembre de 2026 como evolución de la 0.3.2 beta: seis opciones lingüísticas (español, galego, català, valencià, euskara y aranés), integridad de domicilios e importes, campos separados de nombre y apellidos, menciones posteriores de una persona y una lista de posibles datos para revisar. Los perfiles en galego, català, valencià, euskara y aranés no han tenido revisión de una persona competente en esas lenguas. Se mantiene la denominación beta mientras no exista un control independiente. Dirección humana del proyecto: Manuel Barrera Anglada (iniciativa, requisitos, decisiones y aceptación). Asistencia de inteligencia artificial: Claude (Anthropic) en el desarrollo y las pruebas del código; ChatGPT (OpenAI) en la definición conceptual, la dirección operativa y la revisión. Los sistemas de IA no figuran como autores.</p><p><b>PTC y documentación.</b> Código, documentación y PTC de las ediciones publicadas: <a href="https://github.com/ulaulaygpt/herramientas-el-canal/tree/main/anonimiza" target="_blank" rel="noopener noreferrer">https://github.com/ulaulaygpt/herramientas-el-canal/tree/main/anonimiza</a>.</p><p><b>Copia propia.</b> El botón de descarga genera ANONIMIZA.html dentro del navegador, sin conexión. La copia descargada es idéntica a este archivo: no incluye los textos ni documentos que usted haya abierto.</p></details></footer><style id="ec-id-css">#ec-pie a{color:#E7EEF5;text-decoration:underline}#ec-bajar{font:600 13px/1.2 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;margin-top:10px;min-height:40px;padding:9px 16px;border:1px solid #D9B35A;border-radius:9px;background:transparent;color:#fff;cursor:pointer}#ec-bajar:hover,#ec-bajar:focus-visible{background:#1A3556}#ec-bajar-msg{display:block;font-size:12px;margin-top:5px}#ec-acerca p{margin:8px 0}</style><script type="text/plain" id="ec-copia"></script><script id="ec-bajar-js">(function(){
 var b=document.getElementById('ec-bajar'),m=document.getElementById('ec-bajar-msg');
 b.addEventListener('click',async function(){
 try{
-if(typeof DecompressionStream!=='function'){m.textContent='Este navegador no permite generar la copia. Descargue la edición desde su publicación en Zenodo o desde elcanal.es.';return}
+if(typeof DecompressionStream!=='function'){m.textContent=(window.ecT||String)('Este navegador no permite generar la copia. Conserve el archivo original.');return}
 var c=document.getElementById('ec-copia').textContent,bin=atob(c),u=new Uint8Array(bin.length),i;
 for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
 var raw=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -1715,7 +1718,7 @@ p+=k.length;
 var a=document.createElement('a'),url=URL.createObjectURL(new Blob([t.slice(0,p),c,t.slice(p)],{type:'text/html;charset=utf-8'}));
 a.href=url;a.download='ANONIMIZA.html';document.body.appendChild(a);a.click();a.remove();
 setTimeout(function(){URL.revokeObjectURL(url)},60000);
-m.textContent='Copia solicitada al navegador: ANONIMIZA.html';
-}catch(e){m.textContent='No se pudo generar la copia en este navegador. Descargue la edición desde su publicación en Zenodo o desde elcanal.es.'}
+m.textContent=(window.ecT||String)('Copia solicitada al navegador: ANONIMIZA.html');
+}catch(e){m.textContent=(window.ecT||String)('No se pudo generar la copia en este navegador. Conserve el archivo original.')}
 });
 })();</script></body></html>

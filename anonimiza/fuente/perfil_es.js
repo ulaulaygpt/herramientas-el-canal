@@ -1,0 +1,64 @@
+/* ANONIMIZA · © 2026 Manuel Barrera Anglada · SPDX-License-Identifier: EUPL-1.2 */
+/* ---------- Perfil lingüístico: castellano. Solo datos; la lógica está en motor.js ---------- */
+var AN_PERFILES = AN_PERFILES || {};
+AN_PERFILES.es = {
+  /* tratamientos y expresiones que anuncian un nombre */
+  cues: ['D\\.\\s?ª?|D\\.ª|Dña\\.|Dª|Don|Doña|Se[ñn]ora?(?=\\s)|se[ñn]ora?(?=\\s)|SE[ÑN]ORA?(?=\\s)|Sr\\.|Sra\\.|Srta\\.|Fdo\\.?\\s?:?|[Rr]epresentad[oa]\\s+por|[Ee]n\\s+nombre\\s+de|[Aa]poderad[oa]\\s+(?:(?:Don|Doña|D\\.|Dña\\.)\\s+)?|[Ee]l\\s+licitador|[Ll]a\\s+licitadora|[Aa]djudicatari[oa]|[Ii]nteresad[oa]|[Nn]ombre\\s*:|[Aa]pellidos\\s*:|[Nn]ombre\\s+y\\s+apellidos\\s*:|[Tt]itular\\s*:|[Dd]irigido\\s+a|Atn\\.?\\s*:?|[Cc]ontratista\\s*:|[Pp]residente\\s*:|[Ss]ecretari[oa]\\s*:', 'don|doña|dña\\.', '(?:DON|DOÑA|DÑA\\.)(?=\\s+(?:\\p{Lu}\\.|\\p{Lu}{2}))'],
+  /* «d.» en minúscula solo anuncia una persona si le sigue un nombre de pila conocido (evita apartados «d.») */
+  debiles: ['d\\.'],
+  /* palabras que, ante «d.», indican una enumeración y no una persona */
+  enumera: ['apartado|letra|punto|ep[ií]grafe|anexo|cl[aá]usula|p[aá]rrafo|art[ií]culo|inciso|opci[oó]n|criterio|subapartado|base|norma'],
+  /* tratamientos y rótulos tras los que se admite un nombre escrito en minúsculas */
+  cuesMin: ['[Dd]on(?=\\s)|[Dd]o[ñn]a(?=\\s)|[Dd]\\.(?:\\s?ª)?|[Dd][ñn]a\\.|[Dd]\\.ª|[Ss]r\\.|[Ss]ra\\.|[Ss]e[ñn]ora?(?=\\s)|[Nn]ombre(?:\\s+y\\s+apellidos)?\\s*:|[Aa]pellidos\\s*:|[Tt]itular\\s*:|[Ii]nteresad[oa]\\s*:'],
+  /* palabras que cierran un nombre en minúsculas */
+  finMin: 'ACUDE ASISTE COMPARECE PRESENTA SOLICITA APORTA DECLARA MANIFIESTA EXPONE INTERPONE ALEGA FORMULA FIRMA ACREDITA RECIBE REMITE PIDE INFORMA CERTIFICA RECURRE RECLAMA ACEPTA RENUNCIA FIGURA CONSTA RESIDE VIVE ES SERA FUE HA HAN NO SI SE QUE CON SIN PARA POR EN AL BUENOS BUENAS DIAS MAYOR EDAD VECINO VECINA PROVISTO PROVISTA DOMICILIADO DOMICILIADA COMO NACIDO NACIDA QUIEN CUYO CUYA',
+  /* rótulos que, seguidos de «es», dos puntos o coma, anuncian a una persona */
+  roles: ['[Ii]nteresad[oa]|INTERESAD[OA]|[Ss]olicitante|[Rr]eclamante|[Rr]ecurrente|[Dd]enunciante|[Tt]itular|[Aa]djudicatari[oa]|[Rr]epresentante|[Pp]ersona\\s+(?:interesada|solicitante)'],
+  copulas: ['es'],
+  /* terminaciones habituales del vocabulario administrativo: ante la duda, candidato y no ocultación */
+  terminaciones: ['mente|ci[oó]n|si[oó]n|dad|ado|ada|ido|ida|ante|ente|ible|able|oso|osa|ivo|iva|ario|aria'],
+  /* palabras que descartan que la secuencia sea el nombre de una persona */
+  nopersona: 'FUNCIONARIO FUNCIONARIA PERSONAL LABORAL FIJO CARRERA INTERINO INTERINA EVENTUAL CONSEJERIA MINISTERIO AYUNTAMIENTO DIPUTACION MANCOMUNIDAD ENTIDAD EMPRESA SOCIEDAD ASOCIACION FUNDACION UNIVERSIDAD DELEGACION AREA SERVICIO DIRECCION GENERAL AGENCIA INSTITUTO CONSORCIO COMUNIDAD COLEGIO PATRONATO ORGANISMO CORPORACION OFICINA UNIDAD NEGOCIADO SECCION DEPARTAMENTO GERENCIA TESORERIA SEGURIDAD SOCIAL HACIENDA PUBLICA ADMINISTRACION TRIBUNAL JUZGADO CAMARA SINDICATO PLATAFORMA GRUPO FEDERACION CONFEDERACION PROPIETARIOS VECINOS PLAZO FORMA PAGO OBJETO PRECIO OTROS CRITERIOS SOLVENCIA TECNICA ECONOMICA GARANTIA DOCUMENTACION ADMINISTRATIVO ADMINISTRATIVA AUXILIAR TECNICO MEDIO SUPERIOR PRINCIPAL ACTUAL ANTERIOR MISMO MISMA DOCUMENTO CERTIFICADO MEMORIA PROYECTO CONTRATO RECURSO REPOSICION SOLICITUD ESCRITO INFORME ALEGACIONES LICENCIA CONSTA SUMINISTRO SUMINISTROS PLIEGO PLIEGOS OBRA OBRAS',
+  /* nombres de pila (sin tildes) */
+  nombres: 'antonio manuel jose francisco david juan javier jesus daniel carlos miguel alejandro rafael pedro angel pablo sergio fernando luis jorge alberto alvaro diego adrian ivan ruben raul oscar enrique ramon vicente andres joaquin santiago eduardo victor roberto jaime mario ignacio marcos hugo gonzalo julian tomas guillermo felix gabriel nicolas rodrigo lucas martin samuel cristian benito emilio agustin gregorio lorenzo ricardo salvador mateo leonardo maria ana isabel laura cristina marta lucia elena paula sara patricia raquel beatriz rocio monica silvia sonia alicia irene andrea angela natalia eva nuria teresa concepcion josefa francisca antonia dolores juana manuela rosario yolanda susana esther julia noelia lorena miriam marina claudia inmaculada encarnacion margarita ines aurora begona belen carolina veronica lidia olga ainhoa adela amelia cecilia clara diana emilia eugenia gloria alfonso amador baltasar bartolome cayetano celestino cesar damian domingo eloy ernesto esteban eugenio fabian faustino fermin florencio gerardo german gines hector horacio ismael isidro jeronimo leandro leopoldo lucio marino matias maximo moises narciso nestor nicanor octavio patricio placido prudencio remigio renato reyes saturnino sebastian severiano silvestre simon tadeo teodoro timoteo valentin venancio xavier yago zacarias',
+  /* partículas dentro de un nombre (minúsculas; el motor admite también la forma en mayúsculas) */
+  particulas: ['de', 'del', 'la', 'las', 'los', 'y', 'i', 'e', 'da', 'das', 'do', 'dos', 'di', 'van', 'von', 'der', 'den'],
+  separadores: ['y', 'e', 'i'],
+  noper: ['SEVILLA','ANDALUCIA','ESPANA','MADRID','CONTRATACION','DIPUTACION','AYUNTAMIENTO','JUNTA','SERVICIO','PROVINCIAL','TESORERIA','SECRETARIA','INTERVENCION','PRESIDENCIA','ALCALDIA','ESTADO','GOBIERNO','MINISTERIO','CONSEJERIA','UNION','EUROPEA','LEY','REAL','DECRETO','ORDEN','ARTICULO','PLIEGO','CLAUSULA','LOTE','ANEXO','EXPEDIENTE','RESOLUCION'],
+  stop: ['EL','LA','LOS','LAS','CON','POR','DE','DEL','EN','QUE','Y','A','AL','SE','SU','SUS','UN','UNA','ENTRE','PARA','ESTA','ESTE','DICHA','DICHO','EMPRESA','ENTIDAD','MERCANTIL','SOCIEDAD','LICITADOR','LICITADORA','ADJUDICATARIO','ADJUDICATARIA','CONTRATISTA','SEGUN','TRAS','ANTE','POSTERIORMENTE','DESPUES','SR','SRA','D','DNA','DON','DONA','FINALIZADO','RESOLUCION','CONTRATO','OFERTA','PROPOSICION','LA','NIF','CIF','CON','SOBRE','FRENTE','TAMBIEN','ASI','COMO','SI','NO','O','E','U'],
+  lugar: ['UNIVERSIDAD','COLEGIO','IES','CEIP','INSTITUTO','ESCUELA','ACADEMIA','HOSPITAL','CENTRO','BIBLIOTECA','MUSEO','TEATRO','PARQUE','PLAZA','CALLE','AVENIDA','AVDA','PASEO','CAMINO','CARRETERA','BARRIADA','RONDA','GLORIETA','POLIGONO','URBANIZACION','ESTACION','AEROPUERTO','PUERTO','PUENTE','FUNDACION','ASOCIACION','PREMIO','MERCADO','PABELLON','ESTADIO','RESIDENCIA','HOTEL','IGLESIA','PARROQUIA','HERMANDAD','SAN','SANTA','SANTO','VIRGEN','CIUDAD','VILLA'],
+  /* verbos y rótulos que cierran un nombre */
+  corte: ['PRESENTA', 'PRESENTAN', 'COMPARECE', 'COMPARECEN', 'DECLARA', 'DECLARAN', 'SOLICITA', 'SOLICITAN', 'MANIFIESTA', 'EXPONE', 'INTERPONE', 'ALEGA', 'FORMULA', 'ACTUA', 'APORTA', 'ACREDITA', 'FIRMA', 'FIRMAN', 'DNI', 'D.N.I', 'NIF', 'N.I.F', 'NIE', 'CON', 'EN'],
+  /* apellidos que también son palabras corrientes: en minúscula y tras determinante no se propagan */
+  comunes: ['CAMPO', 'ROSA', 'FLORES', 'CRUZ', 'BLANCO', 'RUBIO', 'MORENO', 'DELGADO', 'CALVO', 'BUENO', 'LEAL', 'LEON', 'PRADO', 'VEGA', 'FUENTE', 'FUENTES', 'PUERTA', 'RIOS', 'TORRES', 'CASAS', 'RAMOS', 'REYES', 'CABALLERO', 'GUERRERO', 'VALLE', 'MONTES', 'PENA', 'SIERRA', 'SOTO', 'IGLESIAS', 'CASTILLO', 'PARDO', 'BRAVO', 'CANO', 'FRANCO', 'GALLEGO', 'SERRANO', 'MESA'],
+  determinantes: ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'del', 'al', 'este', 'esta', 'ese', 'esa', 'su', 'sus'],
+  /* cargos y rótulos: una línea que empieza así no continúa el nombre de la anterior */
+  rol: ['PRESIDENTE', 'PRESIDENTA', 'SECRETARIO', 'SECRETARIA', 'ALCALDE', 'ALCALDESA', 'INTERVENTOR', 'INTERVENTORA', 'TESORERO', 'TESORERA', 'DIRECTOR', 'DIRECTORA', 'JEFE', 'JEFA', 'FDO', 'FIRMADO', 'TECNICO', 'TECNICA', 'VOCAL', 'INTERESADO', 'INTERESADA', 'ATENTAMENTE', 'DOMICILIO', 'NOMBRE', 'FECHA', 'ASUNTO'],
+  /* tras estas palabras («Ayuntamiento de…») lo que sigue sin tratamiento es un lugar */
+  entidades: ['Ayuntamiento', 'AYUNTAMIENTO', '[Mm]unicipio', 'MUNICIPIO', '[Cc]iudad', 'CIUDAD', '[Pp]rovincia', 'PROVINCIA'],
+  /* terminaciones SA, SL, SC o CB sin puntos ni separación */
+  apellidosForma: ['SOSA', 'ROSA', 'SOUSA', 'BARBOSA', 'ESPINOSA', 'REINOSA', 'MENDOSA', 'HINOJOSA', 'PEDROSA', 'CARRASCOSA', 'FIGUEROSA', 'CARDOSA', 'RAPOSA', 'DEHESA'],
+  palabrasForma: ['EMPRESA', 'MESA', 'CASA', 'COSA', 'CAUSA', 'PAUSA', 'PROSA', 'MASA', 'PASA', 'DEFENSA', 'PRENSA', 'EXPRESA', 'PRECISA', 'DIVERSA', 'FALSA', 'BOLSA', 'REMESA', 'PROMESA', 'SORPRESA', 'IMPRESA', 'PRESA', 'REVISA', 'AVISA', 'VISA', 'GRASA', 'USA'],
+  /* direcciones */
+  vias: ['C\\/|C\\.|Calle|Avda\\.?|Av\\.|Avenida|Plaza|Pza\\.?|Paseo|P\\.º|Camino|Ctra\\.?|Carretera|Urbanizaci[oó]n|Urb\\.|Pol[ií]gono|Barriada|Ronda|Traves[ií]a|Glorieta|Callej[oó]n|Pasaje|Bulevar|V[ií]a'],
+  /* vías escritas de cualquier forma: solo cuentan con un rótulo de domicilio delante o con número, piso o código postal */
+  viasMin: ['c\\/|calle|avda\\.?|avenida|av\\.|plaza|pza\\.?|paseo|camino|ctra\\.?|carretera|urbanizaci[oó]n|urb\\.|pol[ií]gono|barriada|ronda|traves[ií]a|glorieta|callej[oó]n|pasaje|bulevar'],
+  ctxDir: ['domicilio(?:\\s+(?:en|fiscal|social))?|domiciliad[oa]\\s+en|direcci[oó]n(?:\\s+postal)?|reside\\s+en|vive\\s+en|sit[oa]\\s+en'],
+  /* nombres de persona que también son palabras corrientes: no se propagan solos */
+  comunNombre: 'ABRIL MAYO JUNIO JULIO AGOSTO ROSA PILAR VICTORIA MERCEDES CONSUELO ROCIO ESPERANZA SOL LUZ CRUZ PAZ MAR DOLORES NIEVES REMEDIOS SOLEDAD ANGUSTIAS ENCARNACION CONCEPCION ASUNCION PRESENTACION INMACULADA ROSARIO CARIDAD PIEDAD AMPARO SOCORRO MILAGROS REYES SANTOS LEON FRANCO BLANCO CAMPO MONTE PRADO RIO SIERRA VEGA IGLESIAS CAMINO PUERTA FUENTE TORRE CASTILLO PINO OLIVO FLORES REY CONDE DUQUE CABALLERO BRAVO DELGADO MORENO RUBIO NUEVO SEGUNDO PRIMERO JUSTO CLEMENTE MODESTO LINO PATRICIO MARCIAL DON GIL SAN LUNA ESTRELLA AURORA ALBA VIRTUDES NATIVIDAD DOMINGO',
+  /* rótulos de campos de nombre y apellidos */
+  campos: {completo: 'nombre\\s+y\\s+apellidos|apellidos\\s+y\\s+nombre', apellido: '(?:(?:primer|segundo|1\\.?\\s?er|2\\.?\\s?[º°o]|1\\.?\\s?[º°o])\\s+)?apellidos?(?:\\s+[12])?', nombre: 'nombre(?:\\s+de\\s+pila)?'},
+  /* unidades que convierten una cifra en una cantidad y no en un número de portal */
+  unidades: ['euros?|eur|d[ií]as?|meses|mes|a[ñn]os?|horas?|minutos?|metros?|m2|m²|km|kil[oó]metros?|kilos?|kg|toneladas|actuaciones|ofertas|unidades|plazas|lotes|pesetas|millones|mil|puntos|por\\s+ciento|alumnos|personas|trabajadores|viviendas|parcelas|pasos|soluciones|de\\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)'],
+  /* palabras que no forman parte del nombre de una vía */
+  noDir: 'IMPORTE IMPORTES EUROS EURO PRESUPUESTO COSTE COSTO PRECIO CUANTIA CANTIDAD TASA SANCION ASCIENDE ASCIENDEN ASCENDERA COSTARA COSTARAN CUESTA CUESTAN SE ES SON SERA SERAN FUE HA HAN POR PARA CON SIN ENTRE EJECUTARA EJECUTARAN ABONARA ABONARAN PERCIBIRA PERCIBE ABONA ABONAN PAGA PAGARA MIDE TIENE TENDRA REQUIERE QUEDARA PERMANECERA CERRADA CORTADA OBRAS OBRA LOTE PLAZO OBJETO CONTRATO ADJUDICA APRUEBA DOTARA NUMEROS ANUALES MENSUALES SEGUN DURANTE DESDE HASTA QUE COMO CUANDO DONDE VALOR GASTO PAGO FIANZA IVA TOTAL FECHA PERIODO VACANTE',
+  sufijosDir: ['piso|planta|esc(?:alera)?\\.?|portal|puerta|pta\\.?|bloque|bajo|bj|local|izda\\.?|izqda\\.?|izq(?:uierda)?\\.?|dcha\\.?|derecha'],
+  /* expedientes y registros */
+  refs: ['[Ee]xpediente|[Ee]xpte\\.?|[Ee]xp\\.|[Rr]eferencia|[Rr]ef\\.|[Rr]egistro(?:\\s+de)?(?:\\s+(?:[Ee]ntrada|[Ss]alida))?|R\\.?\\s?[ES]\\.|[Nn][º°o]\\.?\\s*(?:de\\s+)?(?:registro|entrada|salida|expediente|asiento|oficio|protocolo)|[Aa]siento|[Oo]ficio|[Ee]ntrada|[Ss]alida|[Pp]rotocolo|[Nn][úu]mero\\s+de\\s+(?:expediente|registro|entrada|salida|asiento|oficio|protocolo|resoluci[oó]n|decreto)|(?<!Real\\s)(?<!Legislativo\\s)(?:Decreto|Resoluci[oó]n)\\s+(?:n[º°o]\\.?|n[úu]m\\.?|n[úu]mero)'],
+  /* formas jurídicas */
+  formas: ['S\\.?\\s?L\\.?\\s?U\\.?|S\\.?\\s?A\\.?\\s?U\\.?|S\\.?\\s?L\\.?\\s?L\\.?|S\\.?\\s?L\\.?\\s?P\\.?|S\\.?\\s?L\\.?|S\\.?\\s?A\\.?|S\\.?\\s?Coop(?:\\.|erativa)?(?:\\s?And\\.?)?|U\\.?\\s?T\\.?\\s?E\\.?|S\\.?\\s?C\\.?|C\\.?\\s?B\\.?|S\\.?\\s?Com\\.?|Sociedad\\s+(?:Limitada|An[oó]nima|Cooperativa|Civil)(?:\\s+(?:Unipersonal|Profesional))?'],
+  /* bloques de firma o verificación (sin distinguir mayúsculas) */
+  firma: [/c[oó]digo\s+(seguro\s+de\s+)?verificaci[oó]n|\bCSV\b\s*[:\-–]|\bBIDI\b|verificable\s+en|verificar\s+(la\s+)?(autenticidad|integridad)|firmado\s+(electr[oó]nica|digital)mente|firmado\s+por\b|firma\s+electr[oó]nica|documento\s+firmado|sellado\s+electr[oó]nicamente|sello\s+de\s+tiempo|huella\s+digital|fecha\s+y\s+hora\s+de\s+firma|puede\s+verificar|csv\s+de\s+verificaci/.source],
+  /* expresiones que anuncian un número de afiliación o colegiación */
+  nss: [/[Ss]eguridad\s+[Ss]ocial|afiliaci[oó]n|\bNSS\b|N[º°o]\.?\s*(?:de\s+)?SS|[Cc]olegiad[oa]/.source]
+};

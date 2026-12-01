@@ -2,7 +2,7 @@
   "name": "anonimiza-fuente",
   "private": true,
   "license": "EUPL-1.2",
-  "version": "0.3.2-beta",
+  "version": "0.5.0-beta",
   "dependencies": { "pdfjs-dist": "6.5.438" },
   "devDependencies": { "esbuild": "0.28.2" }
 }

@@ -2,7 +2,7 @@
 /* ---------- v1.3: leer PDF con texto (pdf.js incrustado, sin red) ---------- */
 function dxPdfLib(){
   var lib = window.pdfjsLib || window['pdfjs-dist/build/pdf'];
-  if (!lib) throw new Error('No se ha podido cargar el lector de PDF.');
+  if (!lib) throw new Error(anT('No se ha podido cargar el lector de PDF.'));
   if (!dxPdfLib.ok){
     var w = window.pdfjsWorker || window['pdfjs-dist/build/pdf.worker'];
     if (w) window.pdfjsWorker = w;
@@ -21,13 +21,13 @@ async function dxPdfExtract(buf){
     doc = await tarea.promise;
   } catch(e){
     if (tarea) try { tarea.destroy(); } catch(x){}
-    if (e && e.name === 'PasswordException') throw new Error('Ese PDF está protegido con contraseña; no se puede leer.');
-    throw new Error('No se ha podido leer ese PDF (¿está dañado?).');
+    if (e && e.name === 'PasswordException') throw new Error(anT('Ese PDF está protegido con contraseña; no se puede leer.'));
+    throw new Error(anT('No se ha podido leer ese PDF (¿está dañado?).'));
   }
-  if (doc.numPages > 400){ var np = doc.numPages; try { tarea.destroy(); } catch(x){} throw new Error('El PDF tiene demasiadas páginas (' + np + '). El máximo es 400.'); }
+  if (doc.numPages > 400){ var np = doc.numPages; try { tarea.destroy(); } catch(x){} throw new Error(anT('El PDF tiene demasiadas páginas ({n}). El máximo es 400.', {n: np})); }
   var pages = [], n;
   for (n = 1; n <= doc.numPages; n++){
-    $('dropMsg').textContent = 'Leyendo el PDF… página ' + n + ' de ' + doc.numPages;
+    anDrop(anM('Leyendo el PDF… página {n} de {total}', {n: n, total: doc.numPages}));
     await dxTick();
     var pg = await doc.getPage(n), vp = pg.getViewport({scale: 1}), tc = await pg.getTextContent();
     try { await pg.getOperatorList(); } catch(e){}
@@ -282,10 +282,10 @@ function dxPdfBuild(pages, opt){
   });
   closeList();
   /* avisos */
-  if (st.rotated) warns.push('Se ha omitido texto girado en los márgenes (' + st.rotated + ' fragmento' + (st.rotated === 1 ? '' : 's') + '): suele ser una firma o un código lateral.');
-  if (st.hf) warns.push('Se han quitado ' + st.hf + ' línea' + (st.hf === 1 ? '' : 's') + ' de número de página, cabecera o pie' + '' + '.');
-  if (st.empty) warns.push(st.empty + ' página' + (st.empty === 1 ? '' : 's') + ' sin texto (imagen o escaneo): no se han podido leer.');
-  if (st.tables) warns.push('Se ha reconstruido ' + st.tables + ' tabla' + (st.tables === 1 ? '' : 's') + ' a partir de la posición del texto: compruébalas.');
+  if (st.rotated) warns.push(anN(st.rotated, 'Se ha omitido texto girado en los márgenes ({n} fragmento): suele ser una firma o un código lateral.', 'Se ha omitido texto girado en los márgenes ({n} fragmentos): suele ser una firma o un código lateral.'));
+  if (st.hf) warns.push(anN(st.hf, 'Se han quitado {n} línea de número de página, cabecera o pie.', 'Se han quitado {n} líneas de número de página, cabecera o pie.'));
+  if (st.empty) warns.push(anN(st.empty, '{n} página sin texto (imagen o escaneo): no se han podido leer.', '{n} páginas sin texto (imagen o escaneo): no se han podido leer.'));
+  if (st.tables) warns.push(anN(st.tables, 'Se ha reconstruido {n} tabla a partir de la posición del texto: compruébalas.', 'Se ha reconstruido {n} tablas a partir de la posición del texto: compruébalas.'));
   return {html: out.join('\n'), text: plain.join('\n\n'), warns: warns, st: st};
 }
 
@@ -293,20 +293,20 @@ async function dxLoadPdf(buf, name){
   var pages = await dxPdfExtract(buf);
   var chars = 0;
   pages.forEach(function(p){ p.items.forEach(function(r){ chars += r.s.replace(/\s/g, '').length; }); });
-  if (chars < 15) throw new Error('Este PDF no contiene texto (parece una imagen escaneada). Para leerlo haría falta un reconocimiento de caracteres (OCR), que esta herramienta no incluye.');
+  if (chars < 15) throw new Error(anT('Este PDF no contiene texto (parece una imagen escaneada). Para leerlo haría falta un reconocimiento de caracteres (OCR), que esta herramienta no incluye.'));
   var cb = $('pdfHF');
   var built = dxPdfBuild(pages, {dropHF: !cb || cb.checked});
-  if (!/\S/.test(built.text)) throw new Error('No he encontrado texto legible en ese PDF.');
+  if (!/\S/.test(built.text)) throw new Error(anT('No he encontrado texto legible en ese PDF.'));
   anOlvidar(); state.pdf = pages; state.raw = built.html; state.text = built.text; state.src = name;
-  state.extra = built.warns.concat(['Los PDF se reconstruyen a partir de la posición del texto: revisa párrafos, listas y tablas antes de usarlos.']);
-  $('dropMsg').textContent = 'Documento cargado: ' + name + '. Puedes cargar otro para sustituirlo.';
+  state.extra = built.warns.concat([anM('Los PDF se reconstruyen a partir de la posición del texto: revisa párrafos, listas y tablas antes de usarlos.')]);
+  anDrop(anM('Documento cargado: {nombre}. Puedes cargar otro para sustituirlo.', {nombre: name}));
   render();
-  toast('PDF normalizado');
+  toast(anT('PDF normalizado'));
 }
 if ($('pdfHF')) $('pdfHF').addEventListener('change', function(){
   if (!state.pdf) return;
   var built = dxPdfBuild(state.pdf, {dropHF: this.checked});
   state.raw = built.html; state.text = built.text;
-  state.extra = built.warns.concat(['Los PDF se reconstruyen a partir de la posición del texto: revisa párrafos, listas y tablas antes de usarlos.']);
+  state.extra = built.warns.concat([anM('Los PDF se reconstruyen a partir de la posición del texto: revisa párrafos, listas y tablas antes de usarlos.')]);
   render();
 });

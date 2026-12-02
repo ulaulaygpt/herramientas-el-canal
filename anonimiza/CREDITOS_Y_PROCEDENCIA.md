@@ -25,4 +25,11 @@ El titular ha declarado que el código se ha hecho con asistencia de IA contrata
 - Ninguna persona competente ha revisado las lenguas distintas del castellano.
 - Se parte de la edición 0.3.2 beta (SHA-256 `e44d1801bc0c90a39cc732c348dcb764b8f5b1d532530ebaa30019ff46f22799`).
 
+**Edición 0.7.0 beta (diciembre de 2026)**
+- Claude (Anthropic): perfiles de inglés y francés, identificadores del Reino Unido, Estados Unidos, Francia y Bélgica, traducciones de la interfaz, corpus sintéticos propios, pruebas automatizadas, empaquetado y documentación.
+- ChatGPT (OpenAI): dirección operativa, dictámenes y corpus de reserva independiente de 115 casos.
+- Manuel Barrera Anglada: iniciativa, requisitos, alcance y autorización de publicación; revisión humana de nivel medio sobre la declaración PTC y la web.
+- Ninguna persona competente ha revisado el inglés, el francés ni las demás lenguas distintas del castellano.
+- Se parte de la edición 0.5.0 beta (SHA-256 `5507c30fd898865e88d6da6d1889072a71e6ba7ef48149f29587db42c9dc53af`).
+
 **PTC:** la declaración de esta edición se genera con validator.es sobre el archivo definitivo y lo acompaña como archivo aparte en el depósito. DOI de la obra: 10.5281/zenodo.24650079.

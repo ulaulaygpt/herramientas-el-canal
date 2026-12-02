@@ -1,51 +1,39 @@
-# Registro de pruebas · ANONIMIZA 0.5.0 beta
+# Registro de pruebas · ANONIMIZA 0.7.0 beta
 
-Fecha: 01/12/2026. Pruebas automatizadas escritas y ejecutadas por Claude (Playwright, Linux; Google Chrome y motores Firefox y WebKit de Playwright). Solo documentos sintéticos.
-Archivo: ANONIMIZA.html, 2988402 bytes, SHA-256 `5507c30fd898865e88d6da6d1889072a71e6ba7ef48149f29587db42c9dc53af`.
+Fecha: 02/12/2026. Pruebas automatizadas escritas y ejecutadas por Claude (Playwright, Linux, Google Chrome sin conexión, texto pegado). Solo documentos sintéticos.
+Archivo: ANONIMIZA.html, 3098160 bytes, SHA-256 `5c3c6cfc69040a972552544a42dfa59da499712074fd72080b4bc61993b14130`.
+Se parte de la edición 0.5.0 beta (SHA-256 de ANONIMIZA.html `5507c30fd898865e88d6da6d1889072a71e6ba7ef48149f29587db42c9dc53af`).
 
-## Realizadas
-| Batería | Resultado |
-|---|---|
-| Permanente de tratamientos y Unicode (seis perfiles) | 2719 superadas, 0 fallos |
-| Pruebas nuevas ANO-006 (domicilios, campos, menciones, consolidación) | 178 superadas, 0 fallos |
-| Seis opciones de lengua (Chromium, Firefox, WebKit) | 293 y 0 |
-| Interfaz e idioma | 110 y 0 |
-| Regresión frente a 0.3.2 publicada | 297 y 0 |
-| Regresión frente a 0.3.0 | 285 y 12 diferencias conocidas (salida PDF, vacía en 0.3.0) |
-| Motores frente a 0.3.3, 0.4.0, 0.4.1, 0.4.2 y 0.4.3 | 72 y 0 en cada una |
-| Contenido del PDF | 122 y 0 |
-| Secuencia entre documentos | 115 y 0 |
-| Validación | 133 y 0 |
-| Identidad y descarga autónoma (Chrome, Firefox, WebKit) | 62 y 0 |
-| Reconstrucción desde `fuente/` | mismo SHA-256 |
-
-Los casos están escritos por quien desarrolla: no son una validación independiente. Cuando una corrección cambió de forma buscada un resultado anterior (ocultar menciones posteriores, sexta lengua), se actualizó la expectativa de la prueba.
-
-## Corpus de desarrollo (casos conformes, 0.4.3 → 0.5.0; perfiles es, gl, ca, va, eu)
-Ningún caso pasa de conforme a no conforme: 96→96 de 100; 67→67 de 100; 86→86 de 160; 46→46 de 100; 65→65 de 70; 79→79 de 160; 43→43 de 100; 22→22 de 25; 159→160 de 190; 97→97 de 130. Muchos casos siguen sin ser conformes.
-
-## Protección de identidades (1050, mismos corpus, aplicación completa)
-| | 0.4.3 | 0.5.0 |
+## Corpus de desarrollo (redactado por Claude)
+| Corpus | Interfaz | Casos conformes |
 |---|---|---|
-| Completamente protegidas | 666 | 667 |
-| Parcialmente visibles | 19 | 18 |
-| No detectadas | 365 | 365 |
-| Con resto visible advertido o propuesto | 31 | 308 |
-| Con resto visible sin aviso | 353 | 75 |
-| Candidatos presentados / útiles | 44 / 41 | 327 / 321 |
-| Falsos positivos | 28 | 28 |
-| Casos con recuperación no exacta | 36 | 36 |
+| Inglés (30 casos) | English | 29 de 30 |
+| Francés (28 casos) | Français | 28 de 28 |
+| Negativos (10 frases sin datos) | English y Français | 10 de 10 en cada una |
+El caso inglés no conforme (E20) oculta ahora el número de empresa rotulado («company number 01234567»), por el criterio de ocultar todo identificador reconocible con rótulo explícito; se mantiene la expectativa original y se registra la rectificación.
 
-La mejora principal es de aviso, no de sustitución: la persona que revisa tiene que decidir.
+## Corpus de reserva independiente (115 casos redactados por ChatGPT; Claude no lo vio hasta ejecutarlo)
+Primera ejecución, candidata 0.6.0 sin ajustar (SHA-256 `407fb2b49ab7bb28f20616d550ed712c36992548d678dedd0b45e6a352a377bd`; corpus `c22cbe4aac7795c27443d3573a0cdc11cb5215363f4c57dbf6d6e1eb7421702e`): inglés 24 de 35, francés 21 de 35, mixtos 3 de 15, negativos 30 de 30 sin falsos positivos en inglés, francés y español.
+Tras las correcciones de esta edición esos 115 casos dejan de ser independientes y pasan a regresión: inglés 29 de 35, francés 27 de 35, mixtos 7 de 15, negativos 30 de 30 en cada interfaz (inglés, francés, español).
+Casos no resueltos conocidos: bloque de firma electrónica eliminado entero (R025, R060); nombres en minúsculas con nombre de pila no listado, que se ofrecen para revisar (R028, R038, R063, R084); matrículas y referencia de nómina ocultas con otra categoría (R017, R052, R063); direcciones o formas jurídicas en documentos mixtos (R076, R078, R079); números de prueba inválidos o ajenos (R080, R083, R085).
+El arnés cuenta como exceso el apellido suelto de una mención posterior bien ocultado; es un artefacto de medición, no un fallo del motor.
 
-## Frases sin datos ocultadas por error (de 40), 0.4.3 → 0.5.0
-Español, gallego y euskera 4→2; catalán y valenciano 6→3; aranés 2 (en 0.4.3, con perfil castellano, 4). Candidatos en esas frases: 5.
+## Regresión frente a la edición 0.5.0
+Corpus anteriores de desarrollo y reserva de las seis lenguas (es, gl, ca, va, eu, oc), cada uno en su interfaz: 0 diferencias en el resultado.
 
-## Aranés
-16 frases propias escritas a partir de fuentes públicas y conocidas al diseñar el perfil: oculta lo esperado en 15 y conserva lo que debe en 15 de 15. Perfil catalán 9; castellano 5. No mide la calidad real.
+## Interfaz
+- Ocho opciones de idioma presentes y operativas; texto de interfaz de cada una cargado; 0 errores de página.
+- Sin conexión: 0 peticiones de red distintas de archivo, datos o blob durante la carga y el uso.
+- Tabla de equivalencias: nombre de archivo, cabeceras y categorías localizados; marcadores idénticos en todos los idiomas.
 
-## No probado
-Documentos reales; móviles y equipos reales; Windows, macOS y Safari reales; lectores de pantalla; revisión lingüística humana; validación independiente; auditoría externa o jurídica; resolución de los DOI desde la aplicación. No se ha repetido en esta edición el diferencial automático de 200.000 combinaciones de la 0.4.3 ni su matriz propia de euskera.
+## Segunda reserva independiente (100 casos redactados por ChatGPT, R201–R300)
+Ejecutada por Claude sobre la candidata congelada 0.7.0 beta (SHA-256 del HTML arriba), sin ajustar el motor después de medirla. Corpus SHA-256 `935bd1fee7ab53f6b102c803f41c4cae9f1898ef6ee7c792718f676ba96e8293`.
+Casos sin ningún fallo: inglés 19 de 30 (63 %); francés 23 de 35 (66 %); documentos mixtos entre 2 y 5 de 15 según la interfaz usada (ninguna interfaz única cubre bien un documento mixto); negativos 20 de 20 (distintos casos) en cada una de las tres interfaces (inglés, francés, español), sin falsos positivos ni contenido a conservar afectado.
+Los fallos son sobre todo omisiones: nombres en minúsculas sin nombre de pila conocido, identificadores con rótulo poco claro, direcciones o formas jurídicas poco habituales, y datos de otro país en documentos mixtos. Los excesos señalados por el arnés (O’Kestrel, Meredith, Mathilde, «M.» ante un nombre) son el apellido o nombre suelto de una mención posterior o el tratamiento, ocultados con su marcador; no afectan a información sustantiva.
+Estos porcentajes son de casos sin ningún fallo; no son porcentajes de datos personales protegidos.
 
-## Historial
-Las pruebas de la 0.3.2 acompañan a su depósito (DOI 10.5281/zenodo.24650080).
+## Comprobación funcional final (Claude, Chrome sin conexión)
+Documentos sintéticos en inglés y francés, importados como DOCX, ODT y PDF con texto seleccionable: lectura correcta, datos personales ocultos y cifras conservadas; exportación a DOCX, ODT, HTML y PDF (impresión del navegador) sin datos originales y con marcadores; recuperación en sesión correcta tras cambiar de idioma; alta manual de un dato funciona; 0 errores de página y 0 peticiones de red. Contraste funcional propio de ChatGPT: dos documentos sintéticos en Chromium (inglés y francés), resultado correcto.
+
+## No realizado en esta edición
+Baterías exhaustivas de PDF, DOCX y ODT; pruebas en Firefox y WebKit (no hay navegadores disponibles en el entorno de pruebas); pruebas en dispositivos reales; revisión humana lingüística en inglés o francés.

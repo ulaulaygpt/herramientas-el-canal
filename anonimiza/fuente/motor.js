@@ -26,7 +26,11 @@ var AN_NOLETRA = '(?<![' + AN_LET + '])';
 var AN_CODIGO = /(?<![A-Za-z0-9])(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9]{4,}(?:-[A-Z0-9]{3,}){2,}(?![A-Za-z0-9])/g;
 
 /* Combina los perfiles en el orden pedido («es» siempre primero) y compila sus expresiones. Determinista y con caché. */
-var AN_COMBINA = {es: ['es'], gl: ['es', 'gl'], ca: ['es', 'ca'], va: ['es', 'va'], eu: ['es', 'eu'], oc: ['es', 'oc']};
+var AN_COMBINA = {es: ['es'], gl: ['es', 'gl'], ca: ['es', 'ca'], va: ['es', 'va'], eu: ['es', 'eu'], oc: ['es', 'oc'], en: ['en'], fr: ['fr']};
+/* Perfiles que releen el documento en la detección complementaria (solo proponen candidatos) */
+var AN_COMPLEMENTA = {es: ['gl', 'ca', 'va', 'eu', 'oc'], gl: ['es', 'ca', 'va', 'eu', 'oc'], ca: ['es', 'gl', 'va', 'eu', 'oc'], va: ['es', 'gl', 'ca', 'eu', 'oc'], eu: ['es', 'gl', 'ca', 'va', 'oc'], oc: ['es', 'gl', 'ca', 'va', 'eu'], en: ['es', 'fr'], fr: ['es', 'en']};
+/* Identificadores territoriales adicionales por perfil (territorio_ext.js). El territorio español está siempre activo. */
+var AN_TERR = {en: ['gb', 'us'], fr: ['fr'], es: ['gb', 'us', 'fr'], gl: ['gb', 'us', 'fr'], ca: ['gb', 'us', 'fr'], va: ['gb', 'us', 'fr'], eu: ['gb', 'us', 'fr'], oc: ['gb', 'us', 'fr']};
 var AN_CACHE = {};
 var AN_WORD = "[\\p{Lu}\\p{Lt}][" + AN_LET + "0-9&'’·\\-]*\\.?";
 /* Palabra de nombre: empieza en mayúscula, admite apóstrofo, punto volado y guion internos (O'Connor, Gal·la, d’Ors) y se toma entera */
@@ -44,7 +48,7 @@ function anPerfil(id){
   var minus = junta('particulas'), part = '(?:' + minus.concat(minus.map(function(x){ return x.toUpperCase(); })).join('|') + ')';
   var seq = AN_TOK + '(?:\\s+(?:' + part + '\\s+){0,3}' + AN_TOK + '){0,15}';
   var sep = junta('separadores');
-  var P = {id: id, noper: junta('noper'), stop: junta('stop'), lugar: junta('lugar'), toponimos: AN_TOPONIMOS, nombres: {},
+  var P = {id: id, terr: AN_TERR[id] || [], noper: junta('noper'), stop: junta('stop'), lugar: junta('lugar'), toponimos: AN_TOPONIMOS, nombres: {},
     corte: junta('corte'), comunes: junta('comunes'), rol: junta('rol'), apForma: junta('apellidosForma'), palForma: junta('palabrasForma'), sinDebil: junta('sinDebil')};
   var DEB = junta('debiles');
   P.reDeb = DEB.length ? new RegExp(AN_NOLETRA + '(?:' + DEB.join('|') + ')\\s+(' + seq + ')', 'gu') : null;
@@ -58,10 +62,11 @@ function anPerfil(id){
   P.colas = junta('colas');
   P.rePart = new RegExp('^' + part + '$');
   P.reSep = new RegExp('\\s+(?:' + sep.concat(sep.map(function(x){ return x.toUpperCase(); })).join('|') + ')\\s+', 'g');
-  P.rePerCue = new RegExp(AN_NOLETRA + alt('cues') + '\\s*(' + AN_INI + seq + ')', 'gu');
+  var NOINI = junta('noInicial'), INI = NOINI.length ? '(?:(?!N\\.\\s?I\\.|D\\.|' + NOINI.join('|') + ')[\\p{Lu}]\\.\\s?){0,3}' : AN_INI;
+  P.rePerCue = new RegExp(AN_NOLETRA + alt('cues') + '\\s*(' + INI + seq + ')', 'gu');
   P.reSeq = new RegExp(AN_NOLETRA + seq, 'gu');
   var VIA = alt('vias');
-  P.reDir = new RegExp('(?<![A-Za-zÁ-ÿ])' + VIA + '\\s+[A-ZÁÉÍÓÚÑa-záéíóúñ0-9][^,;:\\n()]{1,55}?,?\\s*(?:n[º°o]\\.?\\s*)?\\d{1,4}(?:[-–/]\\d{1,4}(?!\\d))?\\s?[A-Za-z]?(?![\\dA-Za-z])'
+  P.reDir = !junta('vias').length ? null : new RegExp('(?<![A-Za-zÁ-ÿ])' + VIA + '\\s+[A-ZÁÉÍÓÚÑa-záéíóúñ0-9][^,;:\\n()]{1,55}?,?\\s*(?:n[º°o]\\.?\\s*)?\\d{1,4}(?:[-–/]\\d{1,4}(?!\\d))?\\s?[A-Za-z]?(?![\\dA-Za-z])'
   + '(?:,?\\s*(?:(?:(?:' + junta('sufijosDir').join('|') + ')(?![A-Za-zÁ-ÿ])|\\d{1,2}\\s?[º°ª]\\s?[A-Za-z]?(?![A-Za-zÁ-ÿ])|[A-Z](?![A-Za-zÁ-ÿ\'’]))\\.?\\s*){1,3})?'
   + '(?:,?\\s*(?:C\\.?P\\.?\\s*)?(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}(?!\\d))?', 'g');
   var CUE_REF = alt('refs');
@@ -72,8 +77,11 @@ function anPerfil(id){
     + '(?:,?\\s*(?:(?:' + junta('sufijosDir').join('|') + ')(?![A-Za-zÁ-ÿ])\\.?\\s*){1,3})?(?:,?\\s*(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}(?!\\d))?', 'gu') : null;
   P.reRef = new RegExp('(?<![A-Za-zÁ-ÿ])' + CUE_REF + '[\\s:.\\-–]*(?:n\\.?[º°o]\\.?|n[úu]m\\.?|n[úu]mero)?[\\s:.\\-–]*((?=[A-Za-z0-9./\\-_]*\\d)[A-Za-z0-9][A-Za-z0-9./\\-_]{1,30})', 'g');
   var LEGAL = alt('formas');
-  P.reEmp = new RegExp('(?<![' + AN_LET + '0-9])(' + AN_WORD + '(?:\\s+(?:(?:de|del|la|las|los|y|e|i|da|das|do|dos)\\s+)?' + AN_WORD + '){0,6})\\s*,?\\s*(' + LEGAL + ')(?![' + AN_LET + '0-9])', 'gu');
-  P.reNss = new RegExp(alt('nss') + '[^\\d\\n]{0,25}?((?:\\d{2}[\\s\\/-]?\\d{8}[\\s\\/-]?\\d{2})|(?:\\d{3,7}))(?!\\d)', 'g');
+  var CONS = ['de', 'del', 'la', 'las', 'los', 'y', 'e', 'i', 'da', 'das', 'do', 'dos'].concat(junta('conectores').filter(function(x){ return x.length > 1 || x === '&'; }).map(function(x){ return x === '&' ? '&' : anEsc(x); }));
+  CONS = CONS.filter(function(x, i){ return CONS.indexOf(x) === i; });
+  var ESTRICTA = ps.some(function(p){ return p.empStrict; }), NOFORMA = ESTRICTA ? '(?!(?:' + LEGAL + ')(?![' + AN_LET + '0-9]))' : '';
+  P.reEmp = new RegExp('(?<![' + AN_LET + '0-9])(' + AN_WORD + '(?:\\s+(?:(?:' + CONS.join('|') + ')\\s+)?' + NOFORMA + AN_WORD + '){0,6})\\s*,?\\s*(' + LEGAL + ')(?![' + AN_LET + '0-9])', 'gu');
+  P.reNss = !junta('nss').length ? null : new RegExp(alt('nss') + '[^\\d\\n]{0,25}?((?:\\d{2}[\\s\\/-]?\\d{8}[\\s\\/-]?\\d{2})|(?:\\d{3,7}))(?!\\d)', 'g');
   P.firma = new RegExp('(' + junta('firma').join('|') + ')', 'i');
   /* ANO-005: rótulos de persona, nombres en minúsculas, abreviaturas y domicilios con vía en minúscula */
   var palabras = function(campo){ var v = {}; ps.forEach(function(p){ (p[campo] || '').split(/\s+/).forEach(function(k){ if (k) v[k] = 1; }); }); return v; };
@@ -88,12 +96,14 @@ function anPerfil(id){
   P.reDirMin = VM.length ? new RegExp('(?<![' + AN_LET + '])(?:' + VM.join('|') + ')(?![' + AN_LET + '])[ \\t]*([^,;:\\n()\\[\\]]{1,45}?),?[ \\t]*((?:(?:n\\.?[º°o]\\.?|n[úu]m\\.?|n[úu]mero)[ \\t]*)?)(?:\\d{1,4}(?!\\d)(?:[ \\t]?[A-Za-z](?![' + AN_LET + ']))?|s\\/n(?![' + AN_LET + ']))'
     + '((?:,?[ \\t]*(?:(?:' + junta('sufijosDir').join('|') + '|\\d{1,2}[ \\t]?[º°ª](?:[ \\t]?[A-Za-z](?![' + AN_LET + ']))?|[A-Z](?![' + AN_LET + '0-9\\/\'’]))\\.?(?![' + AN_LET + '])(?:[ \\t]*\\d{1,3}(?!\\d))?[ \\t]*){0,3}))'
     + '(,?[ \\t]*(?:C\\.?P\\.?[ \\t]*)?(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}(?!\\d))?', 'giu') : null;
+  var DN = junta('dirNum'); P.reDirNum = DN.length ? new RegExp('(?<![\\p{L}\\p{M}\\d])(?:' + DN.join('|') + ')', 'giu') : null;
+  var POSE = junta('posesivo'); P.rePose = POSE.length ? new RegExp('(?:' + POSE.join('|') + ')$', 'iu') : null;
   P.reCtxDir = junta('ctxDir').length ? new RegExp('(?:' + junta('ctxDir').join('|') + ')[\\s:]*(?:(?:la|el)\\s+)?$', 'iu') : null;
   /* ANO-006: integridad de domicilios y campos separados de nombre y apellidos */
   P.reUnidad = new RegExp('^[ \\t]*(?:(?:' + junta('unidades').join('|') + ')(?![' + AN_LET + '])|[€%$])', 'iu');
   P.noDir = palabras('noDir');
   P.comunNombre = palabras('comunNombre');
-  P.reDirSin = junta('ctxDir').length ? new RegExp('(?:' + junta('ctxDir').join('|') + ')[ \\t]*:?[ \\t]*(?:(?:la|el)[ \\t]+)?((?:' + junta('vias').concat(junta('viasMin')).join('|') + ')[ \\t]+(?:(?:dera|deth|der|des|de|del|da|do|d[\'’]|la|las|los|el)[ \\t]*){0,3}\\p{Lu}[\\p{L}\\p{M}\'’·\\-]*(?:[ \\t]+(?:(?:dera|deth|der|des|de|del|da|do|la|las|los|el|y|i|e)[ \\t]+){0,2}\\p{Lu}[\\p{L}\\p{M}\'’·\\-]*){0,5})', 'giu') : null;
+  P.reDirSin = junta('ctxDir').length && junta('vias').concat(junta('viasMin')).length ? new RegExp('(?:' + junta('ctxDir').join('|') + ')[ \\t]*:?[ \\t]*(?:(?:la|el)[ \\t]+)?((?:' + junta('vias').concat(junta('viasMin')).join('|') + ')[ \\t]+(?:(?:dera|deth|der|des|de|del|da|do|d[\'’]|la|las|los|el)[ \\t]*){0,3}\\p{Lu}[\\p{L}\\p{M}\'’·\\-]*(?:[ \\t]+(?:(?:dera|deth|der|des|de|del|da|do|la|las|los|el|y|i|e)[ \\t]+){0,2}\\p{Lu}[\\p{L}\\p{M}\'’·\\-]*){0,5})', 'giu') : null;
   var campos = function(k){ var r = []; ps.forEach(function(p){ if (p.campos && p.campos[k]) r.push(p.campos[k]); }); return r; };
   var CN = campos('nombre'), CA = campos('apellido'), CC = campos('completo');
   var TODOS = CC.concat(CA, CN);
@@ -279,7 +289,10 @@ function anDetectPlano(text, opt){
   var P = anPerfil(opt.perfil);
   var out = [], m, re, on = function(c){ return !opt.cats || opt.cats[c] !== false; };
   function duda(s, e, cat){ if (opt.cand) opt.cand.push({s: s, e: e, cat: cat, orig: text.slice(s, e)}); }
-  function add(s, e, cat, val){ out.push({s: s, e: e, cat: cat, val: val === undefined ? text.slice(s, e) : val}); }
+  function add(s, e, cat, val){
+    if (cat === 'persona' && P.rePose){ var pm = P.rePose.exec(text.slice(s, e)); if (pm && e - s > pm[0].length + 1){ e -= pm[0].length; if (val !== undefined) val = anNorm(text.slice(s, e)); } }
+    out.push({s: s, e: e, cat: cat, val: val === undefined ? text.slice(s, e) : val});
+  }
   if (on('csv')){
     re = new RegExp(AN_CODIGO.source, 'g');
     while ((m = re.exec(text))) add(m.index, m.index + m[0].length, 'csv');
@@ -289,12 +302,14 @@ function anDetectPlano(text, opt){
     while ((m = re.exec(text))){
       var cand = m[0], ok = anIbanOk(cand);
       if (!ok){ var c2 = cand.replace(/[ \-]?[A-Za-z0-9]{1,3}$/, ''); if (c2 !== cand && anIbanOk(c2)){ cand = c2; ok = true; } }
+      if (!ok && /^[A-Z]{2}\d{2}/.test(cand) && /\bIBAN\b[^\n\d]{0,14}$/i.test(text.slice(Math.max(0, m.index - 24), m.index))) ok = true; /* con rótulo IBAN se oculta aunque el dígito de control no valide */
       if (ok) add(m.index, m.index + cand.length, 'iban');
     }
     anTerritorio('ccc', text, add);
   }
   if (on('nif')){
     anTerritorio('nif', text, add);
+    if (P.terr.length) anTerrExt(P.terr, 'nif', text, add);
   }
   if (on('ref')){
     re = new RegExp(P.reRef.source, 'g');
@@ -308,8 +323,11 @@ function anDetectPlano(text, opt){
   }
   if (on('otroid')){
     anTerritorio('catastro', text, add);
-    re = new RegExp(P.reNss.source, 'g');
-    while ((m = re.exec(text))){ var st3 = m.index + m[0].lastIndexOf(m[1]); add(st3, st3 + m[1].length, 'otroid'); }
+    if (P.terr.length) anTerrExt(P.terr, 'otroid', text, add);
+    if (P.reNss){
+      re = new RegExp(P.reNss.source, 'g');
+      while ((m = re.exec(text))){ var st3 = m.index + m[0].lastIndexOf(m[1]); add(st3, st3 + m[1].length, 'otroid'); }
+    }
   }
   if (on('email')){
     re = /[\p{L}\p{M}0-9._%+\-]+@[\p{L}\p{M}0-9.\-]+\.[\p{L}\p{M}]{2,}/gu;
@@ -317,15 +335,25 @@ function anDetectPlano(text, opt){
   }
   if (on('tel')){
     anTerritorio('tel', text, add);
+    if (P.terr.length) anTerrExt(P.terr, 'tel', text, add);
   }
   if (on('matricula')){
     anTerritorio('matricula', text, add);
+    if (P.terr.length) anTerrExt(P.terr, 'matricula', text, add);
   }
-  if (on('dir')){
+  if (on('dir') && P.reDir){
     re = new RegExp(P.reDir.source, 'g');
     while ((m = re.exec(text))){
       var r1 = anDirAcota(text, m.index, m.index + m[0].length, P);
       if (r1) add(r1[0], r1[1], 'dir', text.slice(r1[0], r1[1]).replace(/\s+/g, ' ').trim().toUpperCase());
+      else re.lastIndex = m.index + 1;
+    }
+  }
+  if (on('dir') && P.reDirNum){
+    re = new RegExp(P.reDirNum.source, 'giu');
+    while ((m = re.exec(text))){
+      var rn = anDirAcota(text, m.index, m.index + m[0].length, P);
+      if (rn) add(rn[0], rn[1], 'dir', text.slice(rn[0], rn[1]).replace(/\s+/g, ' ').trim().toUpperCase());
       else re.lastIndex = m.index + 1;
     }
   }

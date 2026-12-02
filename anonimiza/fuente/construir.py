@@ -13,7 +13,7 @@ t = leer('plantilla.html')
 assert t.count('<!--@PDFJS@-->') == 1 and t.count('/*@DXPDF@*/\n') == 1
 t = t.replace('/*@DXPDF@*/\n', leer('dx_pdf.js'))
 import json
-ORDEN = ('gl', 'ca', 'va', 'eu', 'oc')
+ORDEN = ('gl', 'ca', 'va', 'eu', 'oc', 'en', 'fr')
 catalogo = json.loads(leer('idiomas/catalogo_es.json'))
 assert len(set(catalogo)) == len(catalogo)
 idiomas = [json.loads(leer('idiomas/%s.json' % i)) for i in ORDEN]
@@ -26,7 +26,7 @@ registro = ('var AN_CLAVES = {};\n' + j(catalogo) + '.forEach(function(k){ AN_CL
     + 'var AN_LANG = ' + j(dict([('es', 'es')] + [(x['id'], x['lang']) for x in idiomas])) + ';\n'
     + 'var AN_TXT = ' + j({x['id']: x['textos'] for x in idiomas}) + ';\n')
 # El núcleo se genera uniendo perfiles, territorio y motor, en este orden fijo.
-NUCLEO = ('perfil_es.js', 'perfil_gl.js', 'recursos_catval.js', 'perfil_ca.js', 'perfil_va.js', 'perfil_eu.js', 'perfil_oc.js', 'territorio_es.js', 'motor.js')
+NUCLEO = ('perfil_es.js', 'perfil_gl.js', 'recursos_catval.js', 'perfil_ca.js', 'perfil_va.js', 'perfil_eu.js', 'perfil_oc.js', 'perfil_en.js', 'perfil_fr.js', 'territorio_es.js', 'territorio_ext.js', 'motor.js')
 core = '/* GENERADO a partir de ' + ', '.join(NUCLEO) + ': no editar */\n' + '\n'.join(leer(n) for n in NUCLEO)
 with open(os.path.join(A, 'anon_core.js'), 'w', encoding='utf-8', newline='') as f:
     f.write(core)

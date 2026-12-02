@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.7.0 beta (diciembre de 2026) · edición internacional: inglés y francés
+- Dos nuevas opciones: English (Reino Unido y Estados Unidos) y Français (Francia, con algún caso de Quebec y Bélgica), con interfaz, ayuda, avisos y perfil propios; ocho opciones en total. Perfiles independientes (sin reglas del castellano).
+- Identificadores: NINO, IVA y número de empresa británicos; SSN, ITIN y EIN; NIR, SIREN, SIRET, IVA francés y número BCE belga; pasaporte y permiso de conducir; teléfonos del Reino Unido, Estados Unidos, Francia y Bélgica; matrículas británicas y francesas. Con formato reconocible y rótulo se ocultan aunque no validen los dígitos de control (también IBAN).
+- Domicilios con el número delante (Reino Unido y Estados Unidos), apartados postales (PO Box, BP, CS, Cedex), plantas y puertas, código postal británico y estadounidense, y Quebec.
+- Documentos mixtos: los identificadores británicos, estadounidenses y franceses se reconocen también desde la interfaz en español y en las demás lenguas ibéricas; los demás perfiles proponen candidatos para revisar.
+- Formas jurídicas extranjeras (Ltd, LLC, SAS, SARL, SRL…) en el perfil español.
+- Tabla de equivalencias: nombre de archivo, cabeceras y categorías en la lengua de la interfaz; los marcadores no cambian.
+- Sin cambios en los resultados de los seis perfiles anteriores sobre los corpus de regresión.
+
 ## 0.5.0 beta (diciembre de 2026) · edición multilingüe española
 Reúne el trabajo de las candidatas internas 0.4.0 a 0.4.3 y añade:
 - Sexta opción: aranés (perfil e interfaz propios, sin revisión de persona competente).

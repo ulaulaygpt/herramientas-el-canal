@@ -1,4 +1,4 @@
-/* GENERADO a partir de perfil_es.js, perfil_gl.js, recursos_catval.js, perfil_ca.js, perfil_va.js, perfil_eu.js, perfil_oc.js, territorio_es.js, motor.js: no editar */
+/* GENERADO a partir de perfil_es.js, perfil_gl.js, recursos_catval.js, perfil_ca.js, perfil_va.js, perfil_eu.js, perfil_oc.js, perfil_en.js, perfil_fr.js, territorio_es.js, territorio_ext.js, motor.js: no editar */
 /* ANONIMIZA · © 2026 Manuel Barrera Anglada · SPDX-License-Identifier: EUPL-1.2 */
 /* ---------- Perfil lingüístico: castellano. Solo datos; la lógica está en motor.js ---------- */
 var AN_PERFILES = AN_PERFILES || {};
@@ -57,7 +57,7 @@ AN_PERFILES.es = {
   /* expedientes y registros */
   refs: ['[Ee]xpediente|[Ee]xpte\\.?|[Ee]xp\\.|[Rr]eferencia|[Rr]ef\\.|[Rr]egistro(?:\\s+de)?(?:\\s+(?:[Ee]ntrada|[Ss]alida))?|R\\.?\\s?[ES]\\.|[Nn][º°o]\\.?\\s*(?:de\\s+)?(?:registro|entrada|salida|expediente|asiento|oficio|protocolo)|[Aa]siento|[Oo]ficio|[Ee]ntrada|[Ss]alida|[Pp]rotocolo|[Nn][úu]mero\\s+de\\s+(?:expediente|registro|entrada|salida|asiento|oficio|protocolo|resoluci[oó]n|decreto)|(?<!Real\\s)(?<!Legislativo\\s)(?:Decreto|Resoluci[oó]n)\\s+(?:n[º°o]\\.?|n[úu]m\\.?|n[úu]mero)'],
   /* formas jurídicas */
-  formas: ['S\\.?\\s?L\\.?\\s?U\\.?|S\\.?\\s?A\\.?\\s?U\\.?|S\\.?\\s?L\\.?\\s?L\\.?|S\\.?\\s?L\\.?\\s?P\\.?|S\\.?\\s?L\\.?|S\\.?\\s?A\\.?|S\\.?\\s?Coop(?:\\.|erativa)?(?:\\s?And\\.?)?|U\\.?\\s?T\\.?\\s?E\\.?|S\\.?\\s?C\\.?|C\\.?\\s?B\\.?|S\\.?\\s?Com\\.?|Sociedad\\s+(?:Limitada|An[oó]nima|Cooperativa|Civil)(?:\\s+(?:Unipersonal|Profesional))?'],
+  formas: ['Ltd\\.?|Limited|LLC|LLP|PLC|Inc\\.|GmbH|SARL|SAS|SRL|S\\.?\\s?L\\.?\\s?U\\.?|S\\.?\\s?A\\.?\\s?U\\.?|S\\.?\\s?L\\.?\\s?L\\.?|S\\.?\\s?L\\.?\\s?P\\.?|S\\.?\\s?L\\.?|S\\.?\\s?A\\.?|S\\.?\\s?Coop(?:\\.|erativa)?(?:\\s?And\\.?)?|U\\.?\\s?T\\.?\\s?E\\.?|S\\.?\\s?C\\.?|C\\.?\\s?B\\.?|S\\.?\\s?Com\\.?|Sociedad\\s+(?:Limitada|An[oó]nima|Cooperativa|Civil)(?:\\s+(?:Unipersonal|Profesional))?'],
   /* bloques de firma o verificación (sin distinguir mayúsculas) */
   firma: [/c[oó]digo\s+(seguro\s+de\s+)?verificaci[oó]n|\bCSV\b\s*[:\-–]|\bBIDI\b|verificable\s+en|verificar\s+(la\s+)?(autenticidad|integridad)|firmado\s+(electr[oó]nica|digital)mente|firmado\s+por\b|firma\s+electr[oó]nica|documento\s+firmado|sellado\s+electr[oó]nicamente|sello\s+de\s+tiempo|huella\s+digital|fecha\s+y\s+hora\s+de\s+firma|puede\s+verificar|csv\s+de\s+verificaci/.source],
   /* expresiones que anuncian un número de afiliación o colegiación */
@@ -241,6 +241,102 @@ AN_PERFILES.oc = {
 };
 
 /* ANONIMIZA · © 2026 Manuel Barrera Anglada · SPDX-License-Identifier: EUPL-1.2 */
+/* ---------- Perfil lingüístico: inglés (convenciones del Reino Unido y de Estados Unidos). Solo datos; la lógica está en motor.js ----------
+   Redactado por Claude y contrastado por GPT, a partir de conocimiento general de uso: sin copiar listas de terceros.
+   Sin revisión de una persona competente en inglés. Los identificadores territoriales (GB, US) están en territorio_ext.js. */
+var AN_PERFILES = AN_PERFILES || {};
+AN_PERFILES.en = {
+  cues: ['Mr\\.?|Mrs\\.?|Ms\\.?|Miss(?=\\s)|Mx\\.?|Mister|Madam(?=\\s+[\\p{Lu}])|Dr\\.?|Prof\\.?|Professor|Sir(?=\\s+[\\p{Lu}])|Dame|Lady|Lord|Rev\\.?|Reverend|Hon\\.?|Judge|Justice|Dear|(?:Yours\\s+(?:sincerely|faithfully)|Sincerely|(?:Kind|Best)\\s+regards|Regards|Best\\s+wishes)\\s*,|Signed\\s*(?:by)?\\s*:?|Signature\\s*:|(?:Employee|Applicant|Claimant|Tenant|Customer|Client|Patient|Beneficiary|Witness|Account\\s+holder|Contact)\\s+name\\s*:|Full\\s+name\\s*:|(?:First|Last|Given|Family|Middle)\\s+names?\\s*:|Surname\\s*:|Forenames?\\s*:|Name\\s*:|Attn\\.?\\s*:?|Attention\\s*:|c\\/o|[Cc]are\\s+of|(?:[Rr]epresented\\s+by|[Oo]n\\s+behalf\\s+of|[Ii]nstructed\\s+by)(?:\\s+(?:Mr\\.?|Mrs\\.?|Ms\\.?|Miss|Dr\\.?|Prof\\.?|Sir|Dame|Lord|Lady))?|(?:his|her|their)\\s+(?:son|daughter|child|husband|wife|brother|sister|father|mother|partner|nephew|niece|grandson|granddaughter)\\s+|v\\.|vs\\.?|versus|(?:[Nn][ée]e|[Ff]ormerly(?:\\s+known\\s+as)?|[Aa]lias|a\\.k\\.a\\.|[Aa]lso\\s+known\\s+as)\\s+', 'Mr\\.?|Mrs\\.?|Ms\\.?'],
+  debiles: [],
+  enumera: ['section|paragraph|clause|article|item|point|appendix|annex|schedule|part|option|criterion|criteria'],
+  cuesMin: ['[Mm]r\\.?(?=\\s)|[Mm]rs\\.?(?=\\s)|[Mm]s\\.?(?=\\s)|[Mm]iss(?=\\s)|[Dd]r\\.?(?=\\s)|[Pp]rof\\.?(?=\\s)|[Ff]ull\\s+name\\s*:|[Nn]ame\\s*:|[Ss]urname\\s*:|[Ff]irst\\s+name\\s*:|[Ll]ast\\s+name\\s*:|[Ff]orenames?\\s*:'],
+  finMin: 'WAS IS HAS HAVE HAD AND OR OF IN ON AT TO FROM WITH FOR BY THE A AN ATTENDED SIGNED STATED CONFIRMED LIVES RESIDES RESIDING LIVING REQUESTED SUBMITTED FILED APPLIED PAID WROTE SAID ADDRESS TEL TELEPHONE EMAIL PHONE DOB AGED BORN',
+  roles: ['[Aa]pplicant|APPLICANT|[Cc]laimant|[Dd]efendant|[Rr]espondent|[Aa]ppellant|[Pp]laintiff|[Pp]etitioner|[Tt]enant|[Ll]andlord|[Ll]essee|[Ll]essor|[Ll]icensee|[Ll]icensor|[Ee]mployee|[Cc]ustomer|[Cc]lient|[Pp]atient|[Ww]itness|[Ss]ignatory|[Rr]ecipient|[Bb]eneficiary|[Aa]ccount\\s+holder|[Cc]ontact(?:\\s+person)?|[Rr]epresentative|[Gg]uarantor|[Bb]orrower|[Dd]ata\\s+subject|[Nn]ext\\s+of\\s+kin'],
+  copulas: ['is', 'was'],
+  terminaciones: ['tion|sion|ment|ness|ity|ance|ence|able|ible|ious|ive'],
+  nopersona: 'DEPARTMENT COMMITTEE COUNCIL MINISTRY OFFICE AUTHORITY COMMISSION COURT TRIBUNAL AGENCY BOARD SERVICE SERVICES UNIVERSITY COLLEGE SCHOOL HOSPITAL TRUST GOVERNMENT PARLIAMENT ASSEMBLY BUREAU DIRECTORATE DIVISION UNIT TEAM GROUP COMPANY CORPORATION LIMITED FOUNDATION INSTITUTE ASSOCIATION SOCIETY FEDERATION UNION BANK CHAMBER AGREEMENT CONTRACT TENDER PROJECT PROGRAMME PROGRAM REPORT REGULATIONS REGULATION ACT BILL LAW POLICY STATEMENT NOTICE ORDER DECISION JUDGMENT JUDGEMENT SCHEDULE APPENDIX ANNEX SECTION ARTICLE CLAUSE PARAGRAPH CHAPTER TABLE FIGURE TERMS CONDITIONS',
+  nombres: 'james john robert michael william david richard joseph thomas charles christopher daniel matthew anthony andrew paul steven kenneth joshua kevin brian george edward ronald timothy jason jeffrey ryan jacob gary nicholas eric jonathan stephen larry justin scott brandon benjamin samuel gregory alexander patrick jack dennis jerry tyler aaron henry douglas peter adam nathan zachary walter harold kyle carl arthur gerald roger keith jeremy terry lawrence sean christian albert joe ethan austin jesse willie billy bryan bruce jordan ralph roy noah dylan eugene wayne alan juan louis russell gabriel randy philip harry vincent bobby johnny logan oliver harry jacob charlie thomas george oscar leo archie alfie freddie theo arthur harrison reggie stanley ronnie jamie callum liam connor declan finn rory fraser angus hamish duncan ewan malcolm graham colin neil iain alistair simon martin howard clive trevor derek barry norman raymond leonard marcus luke mohammed muhammad ahmed ali omar hassan hussein ibrahim yusuf imran tariq raj rahul amit anil vikram sanjay arjun krishna wei jun hiroshi kenji carlos miguel jose luis jorge pedro pablo diego mary patricia jennifer linda elizabeth barbara susan jessica sarah karen lisa nancy betty margaret sandra ashley kimberly emily donna michelle carol amanda melissa deborah stephanie rebecca sharon laura cynthia kathleen amy angela shirley anna brenda pamela nicole samantha katherine christine helen debra rachel carolyn janet maria heather diane catherine julie victoria joyce lauren kelly christina joan evelyn judith megan andrea cheryl hannah jacqueline martha gloria teresa sara janice julia marie madison olivia sophia isabella charlotte amelia emma ava mia harper abigail ella chloe lily lucy ruby evie freya isla poppy daisy florence eleanor alice holly molly jessica natalie zoe leah erin niamh siobhan aoife ciara orla fiona morag heather eilidh catriona gemma kirsty louise joanne claire denise gillian wendy tracey tracy sheila maureen doreen beryl hilary patsy priya anita sunita kavita meera deepa asha fatima aisha zainab amina layla yasmin mei ling xin yuki sakura sofia isabel carmen lucia kathryn katie kate jane mary-jane jenny jenna jill joanna hazel gladys edith ethel muriel marjorie enid vera ivy dorothy ruth frances leslie vivian cecilia agnes naomi esther miriam rosa rita tina tanya tara sheena shona',
+  particulas: ['de', 'del', 'la', 'le', 'van', 'von', 'der', 'den', 'du', 'des', 'di', 'da', 'dos', 'das', 'el', 'al', 'bin', 'ibn', 'bint', 'ter', 'ten', 'st'],
+  separadores: ['and', '&'],
+  pospuestos: ['v\\.|vs\\.?|versus'],
+  noper: ['LONDON', 'ENGLAND', 'SCOTLAND', 'WALES', 'BRITAIN', 'UK', 'USA', 'UNITED', 'KINGDOM', 'STATES', 'AMERICA', 'EUROPEAN', 'UNION', 'ACT', 'SECTION', 'ARTICLE', 'REGULATION', 'REGULATIONS', 'CLAUSE', 'SCHEDULE', 'APPENDIX', 'ANNEX', 'PART', 'CHAPTER', 'GOVERNMENT', 'PARLIAMENT', 'COUNCIL', 'COMMISSION', 'COMMITTEE', 'DEPARTMENT', 'MINISTRY', 'TREASURY', 'OFFICE', 'AGENCY', 'AUTHORITY', 'TRIBUNAL', 'COURT'],
+  stop: ['A', 'AN', 'AND', 'OF', 'IN', 'ON', 'AT', 'TO', 'FROM', 'WITH', 'FOR', 'BY', 'OR', 'BUT', 'AS', 'IS', 'WAS', 'ARE', 'WERE', 'THIS', 'THAT', 'THESE', 'THOSE', 'IT', 'ITS', 'HIS', 'HER', 'THEIR', 'OUR', 'YOUR', 'MY', 'ALL', 'ANY', 'SOME', 'EACH', 'EVERY', 'NO', 'NOT', 'IF', 'WHEN', 'WHERE', 'WHILE', 'AFTER', 'BEFORE', 'DURING', 'UNDER', 'OVER', 'BETWEEN', 'ALSO', 'PLEASE', 'DEAR', 'THANK', 'THANKS', 'HELLO', 'HI', 'SIR', 'SIRS', 'MADAM', 'MR', 'MRS', 'MS', 'MISS', 'MX', 'DR', 'PROF', 'PROFESSOR', 'CHAIR', 'CHAIRMAN', 'CHAIRWOMAN', 'SPEAKER', 'REGARDS', 'SINCERELY', 'YOURS', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY', 'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER', 'TODAY', 'YESTERDAY', 'TOMORROW', 'LATER', 'THEN', 'HOWEVER', 'MEANWHILE', 'SUBSEQUENTLY', 'ACCORDING', 'SECTION', 'ARTICLE', 'CLAUSE', 'RE', 'REF', 'ATTN'],
+  lugar: ['UNIVERSITY', 'COLLEGE', 'SCHOOL', 'ACADEMY', 'HOSPITAL', 'CLINIC', 'LIBRARY', 'MUSEUM', 'THEATRE', 'THEATER', 'PARK', 'SQUARE', 'STREET', 'ROAD', 'AVENUE', 'LANE', 'DRIVE', 'CLOSE', 'COURT', 'CRESCENT', 'GARDENS', 'PLACE', 'TERRACE', 'WAY', 'BOULEVARD', 'STATION', 'AIRPORT', 'PORT', 'BRIDGE', 'CHURCH', 'CATHEDRAL', 'ABBEY', 'CASTLE', 'HOTEL', 'STADIUM', 'CENTRE', 'CENTER', 'CITY', 'COUNTY', 'VILLAGE', 'TOWN', 'SAINT', 'ST', 'MOUNT', 'LAKE', 'RIVER', 'FOUNDATION', 'ASSOCIATION', 'BUILDING', 'TOWER', 'HOUSE', 'HALL'],
+  corte: ['SIGNED', 'ATTENDED', 'REPRESENTED', 'STATED', 'CONFIRMED', 'REQUESTED', 'SUBMITTED', 'FILED', 'APPLIED', 'OBJECTED', 'WROTE', 'SAID', 'LIVES', 'RESIDES', 'WAS', 'IS', 'HAS', 'HAD', 'WILL', 'PAID', 'AND', 'OR', 'OF', 'WITH', 'FOR', 'TEL', 'EMAIL', 'DOB', 'NINO', 'SSN', 'KC', 'QC', 'MP', 'MBE', 'OBE', 'CBE', 'PHD', 'ESQ', 'ESQ.', 'MD'],
+  comunes: ['GREEN', 'BROWN', 'WHITE', 'BLACK', 'GREY', 'GRAY', 'HALL', 'MARSH', 'FIELD', 'FIELDS', 'HILL', 'WOOD', 'WOODS', 'BANKS', 'BAKER', 'COOK', 'COOPER', 'MILLER', 'TAYLOR', 'KING', 'PRINCE', 'BISHOP', 'KNIGHT', 'FOSTER', 'PARKER', 'FISHER', 'HUNTER', 'MASON', 'PAGE', 'RICE', 'STONE', 'WARD', 'YOUNG', 'LONG', 'SHORT', 'SMALL', 'STRONG', 'SWEET', 'WEST', 'EAST', 'NORTH', 'SOUTH', 'BELL', 'LAKE', 'BROOK', 'BROOKS', 'CROSS', 'CHURCH', 'MILLS'],
+  determinantes: ['the', 'a', 'an', 'this', 'that', 'these', 'those', 'his', 'her', 'their', 'our', 'your', 'my', 'its'],
+  rol: ['DIRECTOR', 'CHAIRMAN', 'CHAIR', 'CHAIRWOMAN', 'CEO', 'CFO', 'COO', 'SECRETARY', 'TREASURER', 'PRESIDENT', 'MANAGER', 'SIGNED', 'NAME', 'DATE', 'ADDRESS', 'SUBJECT', 'REGARDS', 'SINCERELY', 'YOURS', 'APPLICANT', 'CLAIMANT', 'DEFENDANT', 'RESPONDENT', 'WITNESS', 'TENANT', 'LANDLORD'],
+  entidades: ['City', 'CITY', 'County', 'COUNTY', 'Borough', 'BOROUGH', 'Town', 'TOWN', 'Council', 'COUNCIL'],
+  apellidosForma: [],
+  palabrasForma: [],
+  /* El inglés escribe el número antes de la vía; las vías se reconocen en dirNum. No se usan las formas «vía + número». */
+  vias: [], viasMin: [],
+  dirNum: [
+    /* Reino Unido y Estados Unidos: [Flat 2, ]7 Rose Court[, Apt 3B][, Ciudad][, CP] */
+    '(?:(?:Flat|Apt\\.?|Apartment|Unit|Suite|Ste\\.?|Room|Rm\\.?|Floor|Fl\\.?)\\s+#?[\\dA-Za-z]{1,4},?\\s+)?\\d{1,5}[A-Za-z]?(?:\\s?[-–]\\s?\\d{1,5}[A-Za-z]?)?,?\\s+(?:(?:N\\.?|S\\.?|E\\.?|W\\.?|North|South|East|West|NE|NW|SE|SW)\\s+)?(?:[\\p{L}\\p{M}\'’.\\-]+\\s+){1,4}?(?:Street|St\\.?|Road|Rd\\.?|Avenue|Ave\\.?|Lane|Ln\\.?|Drive|Dr\\.?|Close|Court|Ct\\.?|Crescent|Cres\\.?|Gardens|Gdns\\.?|Place|Pl\\.?|Square|Sq\\.?|Terrace|Ter\\.?|Way|Boulevard|Blvd\\.?|Grove|Park|Hill|Mews|Row|Walk|Parade|Highway|Hwy\\.?|Circle|Cir\\.?|Trail|Parkway|Pkwy\\.?|Broadway|Green|Rise|Gate|Heights|Quay|Wharf|Yard|Lodge|House|Villas|Cottages)(?![\\p{L}\\p{M}])\\.?(?:(?:,?\\s*(?:(?:Apt|Apartment|Flat|Unit|Suite|Ste|Floor|Fl)\\.?\\s*#?[\\dA-Za-z]{1,4}|(?:First|Second|Third|Fourth|Fifth|Top|Ground|\\d{1,2}(?:st|nd|rd|th))\\s+Floor|#\\s?[\\dA-Za-z]{1,4}))){0,2}(?:,?\\s+(?:[\\p{L}\\p{M}\'’.\\-]+\\s+){0,2}?[\\p{L}\\p{M}\'’.\\-]+,?\\s+(?:(?:[A-Za-z]{1,2}\\d[A-Za-z\\d]?\\s?\\d[A-Za-z]{2})|(?:[A-Z]{2}\\s+\\d{5}(?:-\\d{4})?))(?![\\dA-Za-z]))?',
+    '(?<![\\p{L}\\d])P\\.?\\s?O\\.?\\s+Box\\s+\\d{1,7}(?:,?\\s+(?:[\\p{L}\\p{M}\'’.\\-]+\\s+){0,2}?[\\p{L}\\p{M}\'’.\\-]+)?(?:,?\\s+(?:(?:[A-Za-z]{1,2}\\d[A-Za-z\\d]?\\s?\\d[A-Za-z]{2})|(?:[A-Z]{2}\\s+\\d{5}(?:-\\d{4})?))(?![\\dA-Za-z]))?'
+  ],
+  ctxDir: ['address(?:\\s+(?:line\\s+\\d|of\\s+residence))?|residing\\s+at|resides\\s+at|lives\\s+at|living\\s+at|located\\s+at|registered\\s+office(?:\\s+at)?'],
+  campos: {completo: 'full\\s+name|name\\s+and\\s+surname|surname\\s+and\\s+(?:first\\s+)?name', apellido: '(?:last|family)\\s+names?|surnames?', nombre: '(?:first|given)\\s+names?|forenames?'},
+  unidades: ['pounds?|dollars?|USD|GBP|EUR|euros?|days?|weeks?|months?|years?|hours?|minutes?|units?|items?|per\\s+cent|percent|people|persons|metres?|meters?|miles?|km|kg|sq\\.?\\s?ft|of\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)'],
+  noDir: 'AMOUNT TOTAL BUDGET COST PRICE FEE FEES SUM VALUE IS ARE WAS WERE WILL SHALL MUST FOR WITH WITHOUT BETWEEN DURING FROM UNTIL THAT WHICH WHEN WHERE PAID PAYMENT CONTRACT TENDER LOT TERM DEADLINE VAT TAX DATE PERIOD',
+  sufijosDir: ['flat|apt\\.?|apartment|unit|suite|floor|room'],
+  refs: ['(?:Payroll|Employee|Staff|Personnel)\\s+(?:reference|ref\\.?|number|no\\.?|ID)|(?:Case|Claim|File|Matter|Invoice|Account|Policy|Docket|Application|Registration|Order|Ticket|Customer|Reference|Our\\s+ref|Your\\s+ref)\\s+(?:reference|ref\\.?|number|no\\.?|#)|(?:Reference|Ref\\.?)(?![A-Za-z])|(?:[Cc]ase|[Cc]laim|[Ff]ile|[Mm]atter|[Ii]nvoice|[Pp]olicy|[Dd]ocket)\\s+(?:no\\.?|number|#)'],
+  formas: ['Limited|Ltd\\.?|L\\.?L\\.?C\\.?|LLP|L\\.P\\.|plc|PLC|Plc|P\\.L\\.C\\.|Inc\\.?|Incorporated|Corp\\.?|Corporation|Co\\.'],
+  conectores: ['of', 'and', '&', 'the', 'de', 'la', 'le', 'van', 'von', 'der'],
+  empStrict: true,
+  posesivo: ['[\'’]s'],
+  firma: [/verification\s+code|verify\s+(?:at|this|online)|electronically\s+signed|digitally\s+signed|signed\s+electronically|e-?signature|certificate\s+of\s+completion|docusign\s+envelope\s+id/.source]
+};
+
+/* ANONIMIZA · © 2026 Manuel Barrera Anglada · SPDX-License-Identifier: EUPL-1.2 */
+/* ---------- Perfil lingüístico: francés (convenciones de Francia). Solo datos; la lógica está en motor.js ----------
+   Redactado por Claude y contrastado por GPT, a partir de conocimiento general de uso: sin copiar listas de terceros.
+   Sin revisión de una persona competente en francés. Los identificadores territoriales (FR) están en territorio_ext.js. */
+var AN_PERFILES = AN_PERFILES || {};
+AN_PERFILES.fr = {
+  cues: ['Monsieur|Madame|Mademoiselle|Mesdames|Messieurs|M\\.|MM\\.|Mme\\.?|Mmes\\.?|Mlle\\.?|Mlles\\.?|Dr\\.?|Docteur|Pr\\.?|Professeure?|Ma[îi]tre|Me(?=\\s+[\\p{Lu}])|Sieur|Cher|Ch[èe]re|(?:Cordialement|Bien\\s+cordialement|Sinc[èe]res\\s+salutations|Respectueusement)\\s*,|Sign[ée]e?\\s*:|Signature\\s*:|Nom\\s+et\\s+pr[ée]noms?\\s*:|Nom\\s+complet\\s*:|Pr[ée]noms?\\s*:|Nom\\s+de\\s+famille\\s*:|Nom\\s*:|Titulaire\\s*:|Attn\\.?\\s*:|[ÀA]\\s+l[\'’]attention\\s+de|repr[ée]sent[ée]e?\\s+par(?:\\s+(?:Monsieur|Madame|Mademoiselle|M\\.|Mme\\.?|Mlle\\.?|Ma[îi]tre|Me|Dr\\.?))?|(?:son|sa|leur|ses)\\s+(?:fils|fille|enfant|enfants|[ée]poux|[ée]pouse|mari|femme|fr[èe]re|s[œo]ur|p[èe]re|m[èe]re|compagnon|compagne|neveu|ni[èe]ce)\\s+|(?:[Nn][ée]e?|[Ee]x-?\\s?[ée]pouse|[Éé]pouse|[Vv]euve|dite?|alias|a\\.k\\.a\\.|pseudonyme)\\s+'],
+  debiles: [],
+  enumera: ['article|alin[ée]a|paragraphe|point|annexe|clause|section|chapitre|option|crit[èe]re|titre|livre'],
+  cuesMin: ['[Mm]onsieur(?=\\s)|[Mm]adame(?=\\s)|[Mm]ademoiselle(?=\\s)|[Mm]\\.(?=\\s)|[Mm]me\\.?(?=\\s)|[Mm]lle\\.?(?=\\s)|[Dd]r\\.?(?=\\s)|[Nn]om(?:\\s+de\\s+famille)?\\s*:|[Pp]r[ée]noms?\\s*:|[Nn]om\\s+et\\s+pr[ée]noms?\\s*:|[Tt]itulaire\\s*:'],
+  finMin: 'EST ETAIT A ONT AVAIT ET OU DE DU DES LE LA LES EN AU AUX POUR PAR SUR AVEC SANS COMPARU COMPARAIT SIGNE DECLARE CONFIRME DEMEURE HABITE RESIDE DOMICILIE DOMICILIEE NE NEE ADRESSE TEL TELEPHONE COURRIEL EMAIL AGE AGEE',
+  roles: ['[Rr]equ[ée]rant(?:e)?|[Dd]emandeur(?:esse)?|[Dd][ée]fendeur(?:esse)?|[Aa]ppelant(?:e)?|[Ii]ntim[ée](?:e)?|[Pp]laignant(?:e)?|[Ll]ocataire|[Bb]ailleur(?:esse)?|[Pp]ropri[ée]taire|[Ss]alari[ée](?:e)?|[Cc]lient(?:e)?|[Pp]atient(?:e)?|[Tt][ée]moin|[Ss]ignataire|[Bb][ée]n[ée]ficiaire|[Tt]itulaire|[Cc]ontact|[Rr]epr[ée]sentant(?:e)?|[Gg]arant(?:e)?|[Ee]mprunteur|[Aa]dministr[ée](?:e)?|[Pp]ersonne\\s+concern[ée]e|[Pp]roche'],
+  copulas: ['est', 'était'],
+  terminaciones: ['tion|sion|ment|ité|ance|ence|able|ible|ique|ive|aire'],
+  nopersona: 'MINISTERE MAIRIE PREFECTURE TRIBUNAL COUR CONSEIL COMMISSION ASSEMBLEE SENAT GOUVERNEMENT REPUBLIQUE ETAT DEPARTEMENT REGION COMMUNE SERVICE SERVICES DIRECTION AGENCE OFFICE INSTITUT UNIVERSITE ECOLE COLLEGE LYCEE HOPITAL CLINIQUE ASSOCIATION FONDATION SYNDICAT FEDERATION SOCIETE ENTREPRISE BANQUE CAISSE CONTRAT MARCHE APPEL OFFRE PROJET RAPPORT REGLEMENT LOI DECRET ARRETE CODE ARTICLE ANNEXE CLAUSE CHAPITRE TABLEAU CONDITIONS',
+  nombres: 'jean pierre michel andre philippe rene louis alain jacques bernard marcel daniel roger robert paul claude christian henri georges nicolas francois patrick gerard christophe laurent thierry stephane eric olivier pascal sebastien julien david alexandre antoine thomas maxime lucas hugo theo nathan enzo louis gabriel arthur jules adam leo raphael ethan noah liam mathis mathieu quentin romain guillaume benoit vincent cedric fabrice frederic gilles guy yves serge denis didier dominique emmanuel franck herve jerome ludovic lionel loic marc mathias mickael nicolas pascal remi samuel simon valentin xavier yann youssef mohamed mohammed ahmed karim omar rachid said samir hamid jean-pierre jean-baptiste jean-claude jean-luc jean-marc jean-michel jean-paul jean-francois jean-louis jean-jacques jean-yves francois-xavier marie anne nathalie isabelle sylvie catherine francoise martine christine monique nicole sophie valerie veronique stephanie sandrine celine julie laurence aurelie camille claire emilie marion lea manon chloe emma ines jade louise alice lina rose anais clara juliette sarah laura lucie margaux pauline charlotte marine audrey caroline delphine elodie estelle florence helene isabel josiane laetitia lucile magali maryse mathilde melanie muriel odile patricia agnes brigitte chantal colette corinne danielle dominique eliane evelyne genevieve ghislaine gisele jacqueline jeanne josette liliane lucienne madeleine michele micheline nadine nelly noelle odette paulette renee simone solange suzanne sylviane therese yvette yvonne fatima aicha khadija leila nadia samira yasmine amina zahra marie-claire marie-france marie-christine marie-therese anne-marie anne-sophie marie-laure marie-pierre',
+  particulas: ['de', 'du', 'des', 'la', 'le', 'les', 'van', 'von', 'der', 'den', 'di', 'da', 'del', 'el', 'al', 'ben', 'ould', 'bin', 'ibn'],
+  separadores: ['et', '&'],
+  noInicial: ['M\\.(?=\\s)'],
+  noper: ['FRANCE', 'PARIS', 'REPUBLIQUE', 'FRANCAISE', 'ETAT', 'MINISTERE', 'MAIRIE', 'PREFECTURE', 'ARTICLE', 'LOI', 'DECRET', 'ARRETE', 'CODE', 'ANNEXE', 'CLAUSE', 'CHAPITRE', 'CONSEIL', 'COMMISSION', 'TRIBUNAL', 'COUR', 'GOUVERNEMENT', 'ASSEMBLEE', 'SENAT', 'EUROPEENNE', 'UNION'],
+  stop: ['LE', 'LA', 'LES', 'UN', 'UNE', 'DES', 'DU', 'DE', 'ET', 'OU', 'EN', 'AU', 'AUX', 'POUR', 'PAR', 'SUR', 'SOUS', 'AVEC', 'SANS', 'CE', 'CET', 'CETTE', 'CES', 'SON', 'SA', 'SES', 'LEUR', 'LEURS', 'NOTRE', 'VOTRE', 'MON', 'MA', 'MES', 'TOUT', 'TOUS', 'TOUTE', 'SI', 'QUAND', 'APRES', 'AVANT', 'PENDANT', 'ENTRE', 'AUSSI', 'MAIS', 'DONC', 'PUIS', 'ENSUITE', 'TOUTEFOIS', 'CEPENDANT', 'MONSIEUR', 'MADAME', 'MADEMOISELLE', 'MESDAMES', 'MESSIEURS', 'M', 'MM', 'MME', 'MMES', 'MLLE', 'MLLES', 'DR', 'DOCTEUR', 'PR', 'PROFESSEUR', 'PROFESSEURE', 'MAITRE', 'ME', 'CHER', 'CHERE', 'SIEUR', 'LUNDI', 'MARDI', 'MERCREDI', 'JEUDI', 'VENDREDI', 'SAMEDI', 'DIMANCHE', 'JANVIER', 'FEVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOUT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DECEMBRE', 'AUJOURD', 'HIER', 'DEMAIN', 'CORDIALEMENT', 'ARTICLE', 'REF', 'OBJET'],
+  lugar: ['UNIVERSITE', 'COLLEGE', 'ECOLE', 'LYCEE', 'HOPITAL', 'CLINIQUE', 'BIBLIOTHEQUE', 'MUSEE', 'THEATRE', 'PARC', 'PLACE', 'RUE', 'AVENUE', 'BOULEVARD', 'IMPASSE', 'CHEMIN', 'ALLEE', 'ROUTE', 'QUAI', 'COURS', 'PASSAGE', 'SQUARE', 'GARE', 'AEROPORT', 'PORT', 'PONT', 'EGLISE', 'CATHEDRALE', 'ABBAYE', 'CHATEAU', 'HOTEL', 'STADE', 'CENTRE', 'VILLE', 'COMMUNE', 'VILLAGE', 'SAINT', 'SAINTE', 'MONT', 'LAC', 'FLEUVE', 'FONDATION', 'ASSOCIATION', 'RESIDENCE', 'QUARTIER', 'FAUBOURG', 'HAMEAU', 'LIEU'],
+  corte: ['SIGNE', 'SIGNEE', 'COMPARU', 'COMPARUE', 'DECLARE', 'CONFIRME', 'DEMEURE', 'HABITE', 'RESIDE', 'EST', 'ETAIT', 'A', 'AVAIT', 'ONT', 'SERA', 'ET', 'OU', 'AVEC', 'POUR', 'TEL', 'EMAIL', 'COURRIEL', 'NE', 'NEE', 'DOMICILIE', 'DOMICILIEE', 'REPRESENTE', 'REPRESENTEE', 'REPRESENTE', 'DEPOSE', 'DEPOSEE', 'RECU', 'RECUE'],
+  comunes: ['BLANC', 'ROUX', 'PETIT', 'GRAND', 'LEBLANC', 'LEROY', 'ROY', 'PRINCE', 'DUC', 'COMTE', 'BARON', 'BOIS', 'DUBOIS', 'FONTAINE', 'MOULIN', 'PONT', 'CHAMP', 'MONTAGNE', 'RIVIERE', 'VALLEE', 'PRE', 'CLERC', 'MARCHAND', 'BOULANGER', 'FABRE', 'MEUNIER', 'TISSIER', 'ROSE', 'GAUTHIER', 'LAMBERT', 'ROBIN', 'CLEMENT', 'FRANCOIS', 'MARTIN'],
+  determinantes: ['le', 'la', 'les', 'un', 'une', 'des', 'du', 'ce', 'cet', 'cette', 'ces', 'son', 'sa', 'ses', 'leur', 'leurs', 'notre', 'votre', 'mon', 'ma', 'mes'],
+  rol: ['DIRECTEUR', 'DIRECTRICE', 'PRESIDENT', 'PRESIDENTE', 'SECRETAIRE', 'TRESORIER', 'TRESORIERE', 'MAIRE', 'ADJOINT', 'ADJOINTE', 'GERANT', 'GERANTE', 'SIGNE', 'NOM', 'PRENOM', 'DATE', 'ADRESSE', 'OBJET', 'CORDIALEMENT', 'REQUERANT', 'REQUERANTE', 'DEMANDEUR', 'DEMANDERESSE', 'DEFENDEUR', 'TEMOIN', 'LOCATAIRE', 'BAILLEUR'],
+  entidades: ['Ville', 'VILLE', 'Commune', 'COMMUNE', 'Mairie', 'MAIRIE', 'D[ée]partement', 'DÉPARTEMENT', 'R[ée]gion', 'RÉGION'],
+  apellidosForma: [],
+  palabrasForma: [],
+  vias: [], viasMin: [],
+  dirNum: [
+    /* Francia: [n.º][bis/ter] tipo de vía [nombre][ Norte/Sur/Este/Oeste][, CP Ciudad] */
+    '\\d{1,4}(?:\\s?(?:bis|ter|quater|[A-Ca-c])(?![\\p{L}\\p{M}\\d]))?,?\\s+(?:rue|avenue|av\\.|boulevard|bd\\.?|bvd\\.?|place|pl\\.|impasse|chemin|ch\\.|all[ée]e|route|rte\\.?|quai|cours|passage|square|cit[ée]|villa|esplanade|sentier|ruelle|rond-point|faubourg|r[ée]sidence|lotissement|hameau|lieu-dit|promenade|parvis|mail|port|traverse|clos|domaine|zone|za|zac|parc)(?![\\p{L}\\p{M}])\\s*(?:(?:de\\s+la|de\\s+l[\'’]|du|des|de|d[\'’]|la|le|les|l[\'’])\\s*)?[\\p{L}\\p{M}\'’\\-]+(?:\\s+(?:de\\s+la|de\\s+l[\'’]|du|des|de|d[\'’]|la|le|les|l[\'’]|et|[\\p{Lu}][\\p{L}\\p{M}\'’\\-]*|[\\p{L}\\p{M}\'’\\-]*\\d[\\p{L}\\p{M}\'’\\-]*)){0,5}(?:,?\\s*(?:b[âa]timent|b[âa]t\\.?|escalier|esc\\.?|appartement|appt?\\.?|apt\\.?|logement|lgt\\.?|[ée]tage|r[ée]sidence|porte|bo[îi]te|bp)\\s*[\\dA-Za-z]{1,4}|,?\\s*\\d{1,2}\\s?(?:er|e|[èe]me|è)\\s+[ée]tage)*(?:,?\\s*(?:(?:\\d{5}(?:\\s+(?:[\\p{Lu}][\\p{L}\\p{M}\'’]*(?:[ \\-](?:sur|sous|en|les|le|la|lès|aux|saint|sainte)?[ \\-]?[\\p{Lu}][\\p{L}\\p{M}\'’]*){0,3}|[\\p{Ll}][\\p{L}\\p{M}\'’]*(?:-[\\p{L}\\p{M}\'’]+){0,3})(?:\\s+cedex(?:\\s+\\d{1,2})?)?)?)|(?:[\\p{Lu}][\\p{L}\\p{M}\'’\\-]*(?:\\s+[\\p{Lu}][\\p{L}\\p{M}\'’\\-]*){0,2}\\s*\\([\\p{L}\\p{M}\\s\\-]+\\)\\s+[A-Za-z]\\d[A-Za-z]\\s?\\d[A-Za-z]\\d)|(?:[\\p{Lu}][\\p{L}\\p{M}\'’\\-]*(?:\\s+[\\p{Lu}][\\p{L}\\p{M}\'’\\-]*){0,2},\\s*(?:QC|ON|NB|NS|PE|MB|SK|AB|BC|NL)\\s+[A-Za-z]\\d[A-Za-z]\\s?\\d[A-Za-z]\\d)))?',
+    '(?<![\\p{L}\\d])(?:B\\.?P\\.?|C\\.?S\\.?)\\s*\\d{1,5},?\\s+\\d{5}\\s+(?![Cc]edex)[\\p{Lu}][\\p{L}\\p{M}\'’\\-]*(?:\\s+(?![Cc]edex)[\\p{Lu}][\\p{L}\\p{M}\'’\\-]*){0,2}(?:\\s+[Cc]edex(?:\\s+\\d{1,2})?)?'
+  ],
+  ctxDir: ['adresse|domicile|domicili[ée]e?(?:\\s+(?:au|à|a))?|demeur(?:e|ant)(?:\\s+(?:au|à|a))?|r[ée]sid(?:e|ant)(?:\\s+(?:au|à|a))?|habite(?:\\s+(?:au|à|a))?|si[èe]ge\\s+social'],
+  campos: {completo: 'nom\\s+et\\s+pr[ée]noms?|nom\\s+complet|pr[ée]noms?\\s+et\\s+nom', apellido: 'nom(?:\\s+de\\s+famille)?', nombre: 'pr[ée]noms?'},
+  unidades: ['euros?|eur|€|jours?|semaines?|mois|ans?|années?|heures?|minutes?|unit[ée]s?|articles?|pour\\s+cent|%|personnes|m[èe]tres?|km|kg|m2|m²|de\\s+(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre)'],
+  noDir: 'MONTANT TOTAL BUDGET COUT PRIX FRAIS SOMME VALEUR EST SONT ETAIT SERA DOIT POUR AVEC SANS ENTRE PENDANT DEPUIS JUSQU QUE QUI QUAND OU PAYE PAIEMENT CONTRAT LOT DUREE DELAI TVA IMPOT DATE PERIODE',
+  sufijosDir: ['b[âa]timent|esc(?:alier)?\\.?|appartement|appt?\\.?|[ée]tage|porte'],
+  refs: ['(?:[Dd]ossier|[Rr][ée]f[ée]rence|[Aa]ffaire|[Pp]roc[ée]dure|[Ff]acture|[Cc]ontrat|[Cc]ommande|[Rr]ecours|[Dd]emande)(?:\\s+(?:n[°º]|no\\.?|num[ée]ro|r[ée]f\\.?))?|[Rr][ée]f\\.?(?![A-Za-z])|[Nn][°º]\\s*(?:de\\s+)?(?:dossier|r[ée]f[ée]rence|affaire|proc[ée]dure|facture|contrat|commande)|[Nn]um[ée]ro\\s+(?:de\\s+)?(?:dossier|r[ée]f[ée]rence|affaire|proc[ée]dure|facture|contrat|commande)|R\\.?G\\.?\\s*(?:n[°º]|no\\.?)?'],
+  formas: ['SARL|S\\.A\\.R\\.L\\.|SAS|S\\.A\\.S\\.|SASU|S\\.A\\.S\\.U\\.|SA|S\\.A\\.|SNC|SCI|SCP|SCM|SELARL|EURL|SCOP|GIE|SEM|SPA|Cie|GmbH'],
+  conectores: ['de', 'du', 'des', 'la', 'le', 'les', 'et', '&', 'sur', 'en', 'aux', 'au'],
+  empStrict: true,
+  firma: [/code\s+de\s+v[ée]rification|v[ée]rifiable\s+(?:sur|en\s+ligne)|sign[ée]\s+[ée]lectroniquement|signature\s+[ée]lectronique|horodatage|cachet\s+[ée]lectronique|certificat\s+de\s+signature/.source]
+};
+
+/* ANONIMIZA · © 2026 Manuel Barrera Anglada · SPDX-License-Identifier: EUPL-1.2 */
 /* ---------- Identificadores territoriales (España): no dependen del idioma elegido ---------- */
 var AN_LETRAS = 'TRWAGMYFPDXBNJZSQVHLCKE';
 function anDniOk(num, l){ return AN_LETRAS[parseInt(num, 10) % 23] === l.toUpperCase(); }
@@ -314,6 +410,118 @@ var AN_TOPONIMOS = ['SANTIAGO DE COMPOSTELA', 'SANTIAGO DE LA RIBERA', 'SANTIAGO
   'SANTIAGO DE CALATRAVA', 'SANTIAGO DE LA ESPADA', 'SANTIAGO DEL COLLADO', 'SANTIAGO DE CUBA', 'SANTIAGO DE CHILE'];
 
 /* ANONIMIZA · © 2026 Manuel Barrera Anglada · SPDX-License-Identifier: EUPL-1.2 */
+/* ---------- Identificadores territoriales adicionales: Reino Unido (gb), Estados Unidos (us) y Francia (fr) ----------
+   Se activan solo para los perfiles que los declaran en AN_TERR (motor.js). Las comprobaciones siguen las reglas
+   públicas de cada organismo (HMRC, SSA, INSEE); no validan que el número exista. Redactado por Claude, contrastado por GPT. */
+function anLuhn(d){
+  var s = 0, alt = false, i, n;
+  for (i = d.length - 1; i >= 0; i--){ n = d.charCodeAt(i) - 48; if (alt){ n *= 2; if (n > 9) n -= 9; } s += n; alt = !alt; }
+  return s % 10 === 0;
+}
+/* Clave del NIR: 97 - (los 13 primeros dígitos mod 97); en Córcega 2A y 2B cuentan como 19 y 18 */
+function anNirOk(c13, clave){
+  var t = c13.toUpperCase().replace('2A', '19').replace('2B', '18');
+  if (!/^\d{13}$/.test(t)) return false;
+  var r = 0, i; for (i = 0; i < 13; i++) r = (r * 10 + t.charCodeAt(i) - 48) % 97;
+  return 97 - r === parseInt(clave, 10);
+}
+function anTerrExt(ids, cat, text, add){
+  var m, re, antes = function(i, n){ return text.slice(Math.max(0, i - n), i); }, tiene = function(g){ return ids.indexOf(g) >= 0; };
+  if (cat === 'otroid'){
+    if (tiene('gb')){
+      var cueNi = /(?:national\s+insurance|\bNINO\b|\bNI\s*(?:no|number|num)\b|N\.I\.)[^\n]{0,24}$/i;
+      re = /(?<![A-Za-z0-9])([A-Za-z]{2})[ \t-]?(\d{2})[ \t-]?(\d{2})[ \t-]?(\d{2})[ \t-]?([A-Da-d])(?![A-Za-z0-9])/g;
+      while ((m = re.exec(text))){
+        var p = m[1].toUpperCase(), valido = !/^(?:BG|GB|NK|KN|TN|NT|ZZ)$/.test(p) && !/[DFIQUV]/.test(p[0]) && !/[DFIOQUV]/.test(p[1]);
+        if (valido || cueNi.test(antes(m.index, 40))) add(m.index, m.index + m[0].length, 'otroid', (m[1] + m[2] + m[3] + m[4] + m[5]).toUpperCase());
+      }
+      re = /(?<![A-Za-z0-9])GB[ \t]?(\d{3})[ \t]?(\d{4})[ \t]?(\d{2})(?![A-Za-z0-9])/g;
+      while ((m = re.exec(text))) add(m.index, m.index + m[0].length, 'otroid', m[0].replace(/\s/g, '').toUpperCase());
+    }
+    if (tiene('us')){
+      var cueSsn = /(?:\bSSN\b|\bSS#|social\s+security|taxpayer|\bTIN\b|\bITIN\b)[^\n]{0,24}$/i;
+      re = /(?<![\d-])(\d{3})([ -])(\d{2})\2(\d{4})(?![\d-])/g;
+      while ((m = re.exec(text))){
+        var area = parseInt(m[1], 10), valido2 = area !== 0 && area !== 666 && area < 900 && m[3] !== '00' && m[4] !== '0000';
+        var itin = /^9\d{2}$/.test(m[1]) && /^[7-9]\d$/.test(m[3]);
+        if (valido2 || itin || cueSsn.test(antes(m.index, 40))) add(m.index, m.index + m[0].length, 'otroid', m[1] + m[3] + m[4]);
+      }
+      re = /(?<![\d-])(\d{2})-(\d{7})(?![\d-])/g;
+      while ((m = re.exec(text))) if (/(?:\bEIN\b|employer\s+identification|tax\s+id|\bTIN\b)[^\n]{0,24}$/i.test(antes(m.index, 40))) add(m.index, m.index + m[0].length, 'otroid', m[1] + m[2]);
+    }
+    if (tiene('gb')){
+      re = /(?:company\s+(?:registration\s+)?(?:no\.?|number)|registration\s+number|\bCRN\b)\s*:?\s*((?:[A-Z]{2})?\d{6,8})(?![A-Za-z0-9])/gi;
+      while ((m = re.exec(text))){ var sc = m.index + m[0].length - m[1].length; add(sc, sc + m[1].length, 'otroid', m[1].toUpperCase()); }
+    }
+    if (tiene('fr')){
+      re = /(?:\bBCE\b|\bKBO\b|\bBTW\b|\bTVA\b|n°\s*d['’]entreprise)[^\n\d]{0,14}((?:BE)?\s?0?\d{3,4}[ .]?\d{3}[ .]?\d{3})(?![\d])/gi;
+      while ((m = re.exec(text))){ var sb = m.index + m[0].length - m[1].length; add(sb, sb + m[1].length, 'otroid', m[1].replace(/\D/g, '')); }
+    }
+    if (tiene('gb') || tiene('us')){
+      re = /(?:passport|driving\s+licen[cs]e|driver'?s\s+licen[cs]e)\s*(?:no\.?|number|num\.?|#)?\s*:?\s*((?=[A-Z0-9]*\d)[A-Z0-9]{6,16})(?![A-Za-z0-9])/gi;
+      while ((m = re.exec(text))){ var st = m.index + m[0].length - m[1].length; add(st, st + m[1].length, 'otroid', m[1].toUpperCase()); }
+    }
+    if (tiene('fr')){
+      /* NIR: sexo, año, mes, departamento, comuna, orden y clave */
+      re = /(?<![\dA-Za-z])([12])[ .]?(\d{2})[ .]?(0[1-9]|1[0-2]|[2-9]\d)[ .]?(\d{2}|2[AB])[ .]?(\d{3})[ .]?(\d{3})(?:[ .]?(\d{2}))?(?![\dA-Za-z])/g;
+      var cueNir = /(?:s[ée]curit[ée]\s+sociale|\bNIR\b|\bINSEE\b|n°\s*de\s*s[ée]cu|\bsecu\b)[^\n]{0,24}$/i;
+      while ((m = re.exec(text))){
+        var c13 = m[1] + m[2] + m[3] + m[4] + m[5] + m[6], ok = m[7] ? anNirOk(c13, m[7]) : false;
+        if (ok || (m[7] && cueNir.test(antes(m.index, 50)))) add(m.index, m.index + m[0].length, 'otroid', c13 + (m[7] || ''));
+        else if (!m[7] && cueNir.test(antes(m.index, 50))) add(m.index, m.index + m[0].length, 'otroid', c13);
+      }
+      /* SIRET (14 cifras) y SIREN (9): con rótulo, o con suma de Luhn válida en el caso del SIRET */
+      var cueSi = /(?:\bSIREN\b|\bSIRET\b|\bRCS\b|n°\s*d['’]entreprise|identifiant\s+SIRET)[^\n]{0,24}$/i;
+      re = /(?<![\d])(\d{3})[ .]?(\d{3})[ .]?(\d{3})[ .]?(\d{5})(?![\d])/g;
+      while ((m = re.exec(text))){
+        var d14 = m[1] + m[2] + m[3] + m[4];
+        if (cueSi.test(antes(m.index, 40)) || anLuhn(d14)) add(m.index, m.index + m[0].length, 'otroid', d14);
+      }
+      re = /(?<![\d.,])(\d{3})[ .]?(\d{3})[ .]?(\d{3})(?![\d])/g;
+      while ((m = re.exec(text))){
+        var d9 = m[1] + m[2] + m[3];
+        if (cueSi.test(antes(m.index, 40))) add(m.index, m.index + m[0].length, 'otroid', d9);
+      }
+      re = /(?<![A-Za-z0-9])FR[ ]?(\d{2})[ ]?(\d{3})[ ]?(\d{3})[ ]?(\d{3})(?![A-Za-z0-9])/g;
+      while ((m = re.exec(text))) add(m.index, m.index + m[0].length, 'otroid', m[0].replace(/\s/g, '').toUpperCase());
+      re = /(?:passeport|carte\s+nationale\s+d['’]identit[ée]|\bCNI\b|permis\s+de\s+conduire)\s*(?:n°|no\.?|num[ée]ro|#)?\s*:?\s*((?=[A-Z0-9]*\d)[A-Z0-9]{8,14})(?![A-Za-z0-9])/gi;
+      while ((m = re.exec(text))){ var st2 = m.index + m[0].length - m[1].length; add(st2, st2 + m[1].length, 'otroid', m[1].toUpperCase()); }
+    }
+  }
+  if (cat === 'tel'){
+    if (tiene('gb')){
+      re = /(?<![\d.,])(?:(?:\+|00)44[ .\-]?(?:\(0\)[ .\-]?)?|0)(\d(?:[ .\-]?\d){8,9})(?![\d]|,\d)/g;
+      while ((m = re.exec(text))){
+        var dg = m[1].replace(/\D/g, '');
+        if (dg.length === 10 && /^[1-37-9]/.test(dg)) add(m.index, m.index + m[0].length, 'tel', dg);
+      }
+    }
+    if (tiene('us')){
+      re = /(?<![\d.,-])(?:\+?1[ .\-]?)?(?:\(([2-9]\d{2})\)[ .\-]?|([2-9]\d{2})[ .\-])(\d{3})[ .\-](\d{4})(?![\d]|-\d)/g;
+      while ((m = re.exec(text))) add(m.index, m.index + m[0].length, 'tel', (m[1] || m[2]) + m[3] + m[4]);
+    }
+    if (tiene('fr')){
+      re = /(?<![\d.,])(?:(?:\+|00)33[ .\-]?(?:\(0\)[ .\-]?)?|0)([1-9](?:[ .\-]?\d{2}){4})(?![\d]|,\d)/g;
+      while ((m = re.exec(text))) add(m.index, m.index + m[0].length, 'tel', m[1].replace(/\D/g, ''));
+    }
+  }
+  if (cat === 'tel' && tiene('fr')){
+    re = /(?<![\d.,])(?:\+|00)32[ .\-]?(?:\(0\)[ .\-]?)?(\d(?:[ .\-]?\d){7,8})(?![\d]|,\d)/g;
+    while ((m = re.exec(text))) add(m.index, m.index + m[0].length, 'tel', m[1].replace(/\D/g, ''));
+  }
+  if (cat === 'matricula'){
+    if (tiene('gb')){
+      re = /(?<![A-Za-z0-9])[A-Z]{2}\d{2}[ ]?[A-Z]{3}(?![A-Za-z0-9])/g;
+      while ((m = re.exec(text))) add(m.index, m.index + m[0].length, 'matricula', m[0].replace(/\s/g, ''));
+    }
+    if (tiene('fr')){
+      re = /(?<![A-Za-z0-9])[A-Z]{2}-\d{3}-[A-Z]{2}(?![A-Za-z0-9])/g;
+      while ((m = re.exec(text))) add(m.index, m.index + m[0].length, 'matricula', m[0]);
+    }
+  }
+}
+
+/* ANONIMIZA · © 2026 Manuel Barrera Anglada · SPDX-License-Identifier: EUPL-1.2 */
 /* ---------- Motor universal: Unicode, detección estructural y resolución. Sin DOM y sin listas de ningún idioma ---------- */
 var AN_CATS = {
   csv:       {label: 'Firmas y códigos de verificación (CSV)', ph: 'CODIGO'},
@@ -341,7 +549,11 @@ var AN_NOLETRA = '(?<![' + AN_LET + '])';
 var AN_CODIGO = /(?<![A-Za-z0-9])(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9]{4,}(?:-[A-Z0-9]{3,}){2,}(?![A-Za-z0-9])/g;
 
 /* Combina los perfiles en el orden pedido («es» siempre primero) y compila sus expresiones. Determinista y con caché. */
-var AN_COMBINA = {es: ['es'], gl: ['es', 'gl'], ca: ['es', 'ca'], va: ['es', 'va'], eu: ['es', 'eu'], oc: ['es', 'oc']};
+var AN_COMBINA = {es: ['es'], gl: ['es', 'gl'], ca: ['es', 'ca'], va: ['es', 'va'], eu: ['es', 'eu'], oc: ['es', 'oc'], en: ['en'], fr: ['fr']};
+/* Perfiles que releen el documento en la detección complementaria (solo proponen candidatos) */
+var AN_COMPLEMENTA = {es: ['gl', 'ca', 'va', 'eu', 'oc'], gl: ['es', 'ca', 'va', 'eu', 'oc'], ca: ['es', 'gl', 'va', 'eu', 'oc'], va: ['es', 'gl', 'ca', 'eu', 'oc'], eu: ['es', 'gl', 'ca', 'va', 'oc'], oc: ['es', 'gl', 'ca', 'va', 'eu'], en: ['es', 'fr'], fr: ['es', 'en']};
+/* Identificadores territoriales adicionales por perfil (territorio_ext.js). El territorio español está siempre activo. */
+var AN_TERR = {en: ['gb', 'us'], fr: ['fr'], es: ['gb', 'us', 'fr'], gl: ['gb', 'us', 'fr'], ca: ['gb', 'us', 'fr'], va: ['gb', 'us', 'fr'], eu: ['gb', 'us', 'fr'], oc: ['gb', 'us', 'fr']};
 var AN_CACHE = {};
 var AN_WORD = "[\\p{Lu}\\p{Lt}][" + AN_LET + "0-9&'’·\\-]*\\.?";
 /* Palabra de nombre: empieza en mayúscula, admite apóstrofo, punto volado y guion internos (O'Connor, Gal·la, d’Ors) y se toma entera */
@@ -359,7 +571,7 @@ function anPerfil(id){
   var minus = junta('particulas'), part = '(?:' + minus.concat(minus.map(function(x){ return x.toUpperCase(); })).join('|') + ')';
   var seq = AN_TOK + '(?:\\s+(?:' + part + '\\s+){0,3}' + AN_TOK + '){0,15}';
   var sep = junta('separadores');
-  var P = {id: id, noper: junta('noper'), stop: junta('stop'), lugar: junta('lugar'), toponimos: AN_TOPONIMOS, nombres: {},
+  var P = {id: id, terr: AN_TERR[id] || [], noper: junta('noper'), stop: junta('stop'), lugar: junta('lugar'), toponimos: AN_TOPONIMOS, nombres: {},
     corte: junta('corte'), comunes: junta('comunes'), rol: junta('rol'), apForma: junta('apellidosForma'), palForma: junta('palabrasForma'), sinDebil: junta('sinDebil')};
   var DEB = junta('debiles');
   P.reDeb = DEB.length ? new RegExp(AN_NOLETRA + '(?:' + DEB.join('|') + ')\\s+(' + seq + ')', 'gu') : null;
@@ -373,10 +585,11 @@ function anPerfil(id){
   P.colas = junta('colas');
   P.rePart = new RegExp('^' + part + '$');
   P.reSep = new RegExp('\\s+(?:' + sep.concat(sep.map(function(x){ return x.toUpperCase(); })).join('|') + ')\\s+', 'g');
-  P.rePerCue = new RegExp(AN_NOLETRA + alt('cues') + '\\s*(' + AN_INI + seq + ')', 'gu');
+  var NOINI = junta('noInicial'), INI = NOINI.length ? '(?:(?!N\\.\\s?I\\.|D\\.|' + NOINI.join('|') + ')[\\p{Lu}]\\.\\s?){0,3}' : AN_INI;
+  P.rePerCue = new RegExp(AN_NOLETRA + alt('cues') + '\\s*(' + INI + seq + ')', 'gu');
   P.reSeq = new RegExp(AN_NOLETRA + seq, 'gu');
   var VIA = alt('vias');
-  P.reDir = new RegExp('(?<![A-Za-zÁ-ÿ])' + VIA + '\\s+[A-ZÁÉÍÓÚÑa-záéíóúñ0-9][^,;:\\n()]{1,55}?,?\\s*(?:n[º°o]\\.?\\s*)?\\d{1,4}(?:[-–/]\\d{1,4}(?!\\d))?\\s?[A-Za-z]?(?![\\dA-Za-z])'
+  P.reDir = !junta('vias').length ? null : new RegExp('(?<![A-Za-zÁ-ÿ])' + VIA + '\\s+[A-ZÁÉÍÓÚÑa-záéíóúñ0-9][^,;:\\n()]{1,55}?,?\\s*(?:n[º°o]\\.?\\s*)?\\d{1,4}(?:[-–/]\\d{1,4}(?!\\d))?\\s?[A-Za-z]?(?![\\dA-Za-z])'
   + '(?:,?\\s*(?:(?:(?:' + junta('sufijosDir').join('|') + ')(?![A-Za-zÁ-ÿ])|\\d{1,2}\\s?[º°ª]\\s?[A-Za-z]?(?![A-Za-zÁ-ÿ])|[A-Z](?![A-Za-zÁ-ÿ\'’]))\\.?\\s*){1,3})?'
   + '(?:,?\\s*(?:C\\.?P\\.?\\s*)?(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}(?!\\d))?', 'g');
   var CUE_REF = alt('refs');
@@ -387,8 +600,11 @@ function anPerfil(id){
     + '(?:,?\\s*(?:(?:' + junta('sufijosDir').join('|') + ')(?![A-Za-zÁ-ÿ])\\.?\\s*){1,3})?(?:,?\\s*(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}(?!\\d))?', 'gu') : null;
   P.reRef = new RegExp('(?<![A-Za-zÁ-ÿ])' + CUE_REF + '[\\s:.\\-–]*(?:n\\.?[º°o]\\.?|n[úu]m\\.?|n[úu]mero)?[\\s:.\\-–]*((?=[A-Za-z0-9./\\-_]*\\d)[A-Za-z0-9][A-Za-z0-9./\\-_]{1,30})', 'g');
   var LEGAL = alt('formas');
-  P.reEmp = new RegExp('(?<![' + AN_LET + '0-9])(' + AN_WORD + '(?:\\s+(?:(?:de|del|la|las|los|y|e|i|da|das|do|dos)\\s+)?' + AN_WORD + '){0,6})\\s*,?\\s*(' + LEGAL + ')(?![' + AN_LET + '0-9])', 'gu');
-  P.reNss = new RegExp(alt('nss') + '[^\\d\\n]{0,25}?((?:\\d{2}[\\s\\/-]?\\d{8}[\\s\\/-]?\\d{2})|(?:\\d{3,7}))(?!\\d)', 'g');
+  var CONS = ['de', 'del', 'la', 'las', 'los', 'y', 'e', 'i', 'da', 'das', 'do', 'dos'].concat(junta('conectores').filter(function(x){ return x.length > 1 || x === '&'; }).map(function(x){ return x === '&' ? '&' : anEsc(x); }));
+  CONS = CONS.filter(function(x, i){ return CONS.indexOf(x) === i; });
+  var ESTRICTA = ps.some(function(p){ return p.empStrict; }), NOFORMA = ESTRICTA ? '(?!(?:' + LEGAL + ')(?![' + AN_LET + '0-9]))' : '';
+  P.reEmp = new RegExp('(?<![' + AN_LET + '0-9])(' + AN_WORD + '(?:\\s+(?:(?:' + CONS.join('|') + ')\\s+)?' + NOFORMA + AN_WORD + '){0,6})\\s*,?\\s*(' + LEGAL + ')(?![' + AN_LET + '0-9])', 'gu');
+  P.reNss = !junta('nss').length ? null : new RegExp(alt('nss') + '[^\\d\\n]{0,25}?((?:\\d{2}[\\s\\/-]?\\d{8}[\\s\\/-]?\\d{2})|(?:\\d{3,7}))(?!\\d)', 'g');
   P.firma = new RegExp('(' + junta('firma').join('|') + ')', 'i');
   /* ANO-005: rótulos de persona, nombres en minúsculas, abreviaturas y domicilios con vía en minúscula */
   var palabras = function(campo){ var v = {}; ps.forEach(function(p){ (p[campo] || '').split(/\s+/).forEach(function(k){ if (k) v[k] = 1; }); }); return v; };
@@ -403,12 +619,14 @@ function anPerfil(id){
   P.reDirMin = VM.length ? new RegExp('(?<![' + AN_LET + '])(?:' + VM.join('|') + ')(?![' + AN_LET + '])[ \\t]*([^,;:\\n()\\[\\]]{1,45}?),?[ \\t]*((?:(?:n\\.?[º°o]\\.?|n[úu]m\\.?|n[úu]mero)[ \\t]*)?)(?:\\d{1,4}(?!\\d)(?:[ \\t]?[A-Za-z](?![' + AN_LET + ']))?|s\\/n(?![' + AN_LET + ']))'
     + '((?:,?[ \\t]*(?:(?:' + junta('sufijosDir').join('|') + '|\\d{1,2}[ \\t]?[º°ª](?:[ \\t]?[A-Za-z](?![' + AN_LET + ']))?|[A-Z](?![' + AN_LET + '0-9\\/\'’]))\\.?(?![' + AN_LET + '])(?:[ \\t]*\\d{1,3}(?!\\d))?[ \\t]*){0,3}))'
     + '(,?[ \\t]*(?:C\\.?P\\.?[ \\t]*)?(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}(?!\\d))?', 'giu') : null;
+  var DN = junta('dirNum'); P.reDirNum = DN.length ? new RegExp('(?<![\\p{L}\\p{M}\\d])(?:' + DN.join('|') + ')', 'giu') : null;
+  var POSE = junta('posesivo'); P.rePose = POSE.length ? new RegExp('(?:' + POSE.join('|') + ')$', 'iu') : null;
   P.reCtxDir = junta('ctxDir').length ? new RegExp('(?:' + junta('ctxDir').join('|') + ')[\\s:]*(?:(?:la|el)\\s+)?$', 'iu') : null;
   /* ANO-006: integridad de domicilios y campos separados de nombre y apellidos */
   P.reUnidad = new RegExp('^[ \\t]*(?:(?:' + junta('unidades').join('|') + ')(?![' + AN_LET + '])|[€%$])', 'iu');
   P.noDir = palabras('noDir');
   P.comunNombre = palabras('comunNombre');
-  P.reDirSin = junta('ctxDir').length ? new RegExp('(?:' + junta('ctxDir').join('|') + ')[ \\t]*:?[ \\t]*(?:(?:la|el)[ \\t]+)?((?:' + junta('vias').concat(junta('viasMin')).join('|') + ')[ \\t]+(?:(?:dera|deth|der|des|de|del|da|do|d[\'’]|la|las|los|el)[ \\t]*){0,3}\\p{Lu}[\\p{L}\\p{M}\'’·\\-]*(?:[ \\t]+(?:(?:dera|deth|der|des|de|del|da|do|la|las|los|el|y|i|e)[ \\t]+){0,2}\\p{Lu}[\\p{L}\\p{M}\'’·\\-]*){0,5})', 'giu') : null;
+  P.reDirSin = junta('ctxDir').length && junta('vias').concat(junta('viasMin')).length ? new RegExp('(?:' + junta('ctxDir').join('|') + ')[ \\t]*:?[ \\t]*(?:(?:la|el)[ \\t]+)?((?:' + junta('vias').concat(junta('viasMin')).join('|') + ')[ \\t]+(?:(?:dera|deth|der|des|de|del|da|do|d[\'’]|la|las|los|el)[ \\t]*){0,3}\\p{Lu}[\\p{L}\\p{M}\'’·\\-]*(?:[ \\t]+(?:(?:dera|deth|der|des|de|del|da|do|la|las|los|el|y|i|e)[ \\t]+){0,2}\\p{Lu}[\\p{L}\\p{M}\'’·\\-]*){0,5})', 'giu') : null;
   var campos = function(k){ var r = []; ps.forEach(function(p){ if (p.campos && p.campos[k]) r.push(p.campos[k]); }); return r; };
   var CN = campos('nombre'), CA = campos('apellido'), CC = campos('completo');
   var TODOS = CC.concat(CA, CN);
@@ -594,7 +812,10 @@ function anDetectPlano(text, opt){
   var P = anPerfil(opt.perfil);
   var out = [], m, re, on = function(c){ return !opt.cats || opt.cats[c] !== false; };
   function duda(s, e, cat){ if (opt.cand) opt.cand.push({s: s, e: e, cat: cat, orig: text.slice(s, e)}); }
-  function add(s, e, cat, val){ out.push({s: s, e: e, cat: cat, val: val === undefined ? text.slice(s, e) : val}); }
+  function add(s, e, cat, val){
+    if (cat === 'persona' && P.rePose){ var pm = P.rePose.exec(text.slice(s, e)); if (pm && e - s > pm[0].length + 1){ e -= pm[0].length; if (val !== undefined) val = anNorm(text.slice(s, e)); } }
+    out.push({s: s, e: e, cat: cat, val: val === undefined ? text.slice(s, e) : val});
+  }
   if (on('csv')){
     re = new RegExp(AN_CODIGO.source, 'g');
     while ((m = re.exec(text))) add(m.index, m.index + m[0].length, 'csv');
@@ -604,12 +825,14 @@ function anDetectPlano(text, opt){
     while ((m = re.exec(text))){
       var cand = m[0], ok = anIbanOk(cand);
       if (!ok){ var c2 = cand.replace(/[ \-]?[A-Za-z0-9]{1,3}$/, ''); if (c2 !== cand && anIbanOk(c2)){ cand = c2; ok = true; } }
+      if (!ok && /^[A-Z]{2}\d{2}/.test(cand) && /\bIBAN\b[^\n\d]{0,14}$/i.test(text.slice(Math.max(0, m.index - 24), m.index))) ok = true; /* con rótulo IBAN se oculta aunque el dígito de control no valide */
       if (ok) add(m.index, m.index + cand.length, 'iban');
     }
     anTerritorio('ccc', text, add);
   }
   if (on('nif')){
     anTerritorio('nif', text, add);
+    if (P.terr.length) anTerrExt(P.terr, 'nif', text, add);
   }
   if (on('ref')){
     re = new RegExp(P.reRef.source, 'g');
@@ -623,8 +846,11 @@ function anDetectPlano(text, opt){
   }
   if (on('otroid')){
     anTerritorio('catastro', text, add);
-    re = new RegExp(P.reNss.source, 'g');
-    while ((m = re.exec(text))){ var st3 = m.index + m[0].lastIndexOf(m[1]); add(st3, st3 + m[1].length, 'otroid'); }
+    if (P.terr.length) anTerrExt(P.terr, 'otroid', text, add);
+    if (P.reNss){
+      re = new RegExp(P.reNss.source, 'g');
+      while ((m = re.exec(text))){ var st3 = m.index + m[0].lastIndexOf(m[1]); add(st3, st3 + m[1].length, 'otroid'); }
+    }
   }
   if (on('email')){
     re = /[\p{L}\p{M}0-9._%+\-]+@[\p{L}\p{M}0-9.\-]+\.[\p{L}\p{M}]{2,}/gu;
@@ -632,15 +858,25 @@ function anDetectPlano(text, opt){
   }
   if (on('tel')){
     anTerritorio('tel', text, add);
+    if (P.terr.length) anTerrExt(P.terr, 'tel', text, add);
   }
   if (on('matricula')){
     anTerritorio('matricula', text, add);
+    if (P.terr.length) anTerrExt(P.terr, 'matricula', text, add);
   }
-  if (on('dir')){
+  if (on('dir') && P.reDir){
     re = new RegExp(P.reDir.source, 'g');
     while ((m = re.exec(text))){
       var r1 = anDirAcota(text, m.index, m.index + m[0].length, P);
       if (r1) add(r1[0], r1[1], 'dir', text.slice(r1[0], r1[1]).replace(/\s+/g, ' ').trim().toUpperCase());
+      else re.lastIndex = m.index + 1;
+    }
+  }
+  if (on('dir') && P.reDirNum){
+    re = new RegExp(P.reDirNum.source, 'giu');
+    while ((m = re.exec(text))){
+      var rn = anDirAcota(text, m.index, m.index + m[0].length, P);
+      if (rn) add(rn[0], rn[1], 'dir', text.slice(rn[0], rn[1]).replace(/\s+/g, ' ').trim().toUpperCase());
       else re.lastIndex = m.index + 1;
     }
   }

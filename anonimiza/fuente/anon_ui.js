@@ -340,7 +340,7 @@ function anCandidatos(antes, despues, opt, perfil){
 function anComplementaria(textos, previos, perfil, sigue){
   var P = anPerfil(perfil), hallados = [];
   var cats = {}; AN_ORDER.forEach(function(k){ cats[k] = (k === 'persona' || k === 'dir' || k === 'empresa') && ANON.cats[k] !== false; });
-  Object.keys(AN_COMBINA).forEach(function(id){
+  (AN_COMPLEMENTA[perfil] || Object.keys(AN_COMBINA)).forEach(function(id){
     if (id === perfil) return;
     var Q = anPerfil(id);
     textos.forEach(function(t){
@@ -412,11 +412,11 @@ function anMark(){
 }
 
 function anCsv(){
-  var rows = [['marcador', 'categoria', 'valor_original', 'otras_formas', 'veces']];
+  var rows = [['marcador', 'categoria', 'valor_original', 'otras_formas', 'veces'].map(function(h){ return anT(h); })];
   ANON.entries.forEach(function(e){
     if (!e.on) return;
     var others = Object.keys(e.variants).filter(function(v){ return v !== e.orig; }).join(' | ');
-    rows.push([e.ph, e.amb ? 'Apellido ambiguo (varias personas posibles)' : AN_CATS[e.cat].label, e.orig, others, e.count]);
+    rows.push([e.ph, anT(e.amb ? 'Apellido ambiguo (varias personas posibles)' : AN_CATS[e.cat].label), e.orig, others, e.count]);
   });
   return '﻿' + rows.map(function(r){ return r.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
 }
@@ -509,7 +509,7 @@ function anPintaCandidatos(vis){
   });
   $('anonClave').addEventListener('click', function(){
     if (!ANON.entries.some(function(e){ return e.on; })){ toast(anT('No hay datos sustituidos.')); return; }
-    dxSave(new Blob([anCsv()], {type: 'text/csv;charset=utf-8'}), 'documento_CLAVE.csv');
+    dxSave(new Blob([anCsv()], {type: 'text/csv;charset=utf-8'}), anT('documento_CLAVE.csv'));
   });
   $('anonRestoreBtn').addEventListener('click', function(){
     var s = $('anonRestoreIn').value, map = {};

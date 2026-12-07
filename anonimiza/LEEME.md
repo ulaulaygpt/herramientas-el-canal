@@ -1,57 +1,37 @@
-# ANONIMIZA 0.7.0 beta
+# △ ANONIMIZA 0.9.4 beta
+## Seudonimización documental reversible
 
-Ayuda local para sustituir datos sensibles de un documento por marcadores (por ejemplo, [PERSONA_1]) antes de trabajar con él, y para recuperar después los datos reales.
+Protección documental local · Prueba de concepto gratuita e independiente de El Canal.
 
-Autor y titular: Manuel Barrera Anglada · ORCID 0009-0000-8891-7021 · △ El Canal
+ANONIMIZA ayuda a separar los datos identificativos del contenido de un documento antes de trabajar con él, por ejemplo, con una IA. Propone datos para revisión humana, permite decidir cuáles proteger y conserva las correspondencias en un archivo de recuperación cifrado que permanece bajo custodia del usuario. No garantiza una anonimización irreversible ni el cumplimiento de una norma jurídica. Los documentos seudonimizados pueden seguir conteniendo datos personales.
 
-**Edición:** 0.7.0 beta, diciembre de 2026. DOI de la obra (todas las versiones): 10.5281/zenodo.24650079. El DOI específico de esta versión figura en su ficha de Zenodo.
+### Inicio rápido
 
-Otros idiomas: `README.en.md` (English) · `LISEZMOI.fr.md` (français).
+1. Abre `ANONIMIZA.html` en un navegador compatible con WebCrypto. No requiere instalación, cuenta ni conexión para el procesamiento; los enlaces externos sí necesitan conexión. Guarda el HTML como archivo local si deseas utilizarlo sin red.
+2. Carga DOCX, ODT, PDF con texto, TXT o HTML, o pega texto. Pulsa **Proteger datos**. Selecciona el idioma apropiado antes de analizar el documento. Los perfiles inglés y francés son experimentales.
+3. Revisa cada dato, decide **Completa**, **Parcial** (solo donde exista regla, DNI/NIE y determinados pasaportes) o **Conservar**. Añade manualmente los datos omitidos. Compara el resultado entero con el original, aunque no haya avisos. La detección de nombres sin cargo o rótulo es incompleta.
+4. Exporta el documento tratado y guarda el archivo `.anoeq` con una frase de contraseña robusta, única y larga. Decide si deseas incorporar el original exacto al archivo cifrado; no es necesario incorporarlo para recuperar el texto protegido. No compartas el archivo de recuperación, la contraseña ni el informe privado con una IA. Conserva también el original de forma segura.
+5. Si trabajas con una IA, copia la instrucción disponible en Descargar. Pídele que preserve todos los marcadores completos, incluidos códigos, signos y referencias, sin alterarlos ni intercambiarlos. Revisa el resultado y no atribuyas a la herramienta la capacidad de verificar el significado del trabajo de la IA.
+6. Para recuperar, carga el `.anoeq` y pulsa **Recuperar datos**. Introduce la contraseña; consulta el informe, descarga archivos contenidos o selecciona un documento tratado/derivado. Comprueba el resultado. Cierra el archivo de recuperación explícitamente al terminar.
 
-## Advertencia principal
-**No garantiza la anonimización.** El resultado es, como mucho, una seudonimización: es reversible con la tabla de equivalencias y pueden quedar datos sin detectar o datos que permitan identificar a alguien por el contexto. La revisión humana es obligatoria. No se ha probado con documentos reales.
+### Tres operaciones de recuperación distintas
 
-## Ocho opciones de idioma
-Español, Galego, Català, Valencià, Euskara, Aranés, English y Français (selector arriba a la derecha). English cubre usos del Reino Unido y de Estados Unidos; Français, los de Francia (con algún caso de Quebec y Bélgica). La opción cambia la interfaz y las reglas de detección; las reglas del castellano se aplican siempre junto a las de la lengua elegida, salvo en inglés y francés, que son perfiles independientes con sus propios identificadores (NINO, SSN, NIR, SIREN/SIRET…). En todas las opciones los demás perfiles proponen candidatos para revisar en documentos mixtos; nunca sustituyen por sí solos. Las traducciones y reglas en galego, català, valencià, euskara, aranés, inglés y francés **no han sido revisadas por una persona competente** en esas lenguas. Cambiar de idioma no altera un resultado ya obtenido: hay un botón para volver a analizar.
+- **Original exacto:** descarga los bytes del archivo de origen solo si decidiste incluirlo.
+- **Texto tratado sin cambios:** la reconstrucción verificada contrasta el texto extraído con las correspondencias y las referencias conservadas; no reproduce necesariamente el formato ni los elementos del archivo original.
+- **Documento derivado:** restaura únicamente marcadores completos reconocidos. Si una IA elimina, modifica o intercambia un marcador, puede perderse la correspondencia; no se certifica fidelidad semántica. Las máscaras parciales no se restituyen mediante este mecanismo de marcadores. Un resultado derivado requiere revisión.
 
-## Cómo usarla
-1. Abra `ANONIMIZA.html` con un navegador. No requiere instalación ni conexión.
-2. Elija el idioma del documento.
-3. Elija o arrastre un documento (PDF con texto, DOCX, ODT, TXT, HTML) o pegue el texto.
-4. Pulse **Anonimizar** y revise el resultado completo.
-5. En **Para revisar** aparecen posibles datos que **no** se han ocultado. Pulse «Ocultar» solo si lo son. Cuando junto al candidato figura el nombre de una lengua, lo ha visto ese otro perfil.
-6. Desmarque lo que no sea un dato y añada a mano lo que falte.
-7. Descargue en DOCX, ODT, HTML o PDF (mediante la impresión del navegador) y, si la necesita, la tabla de equivalencias.
+### Alcance y límites
 
-## Qué intenta detectar
-Firmas y códigos de verificación, identificadores fiscales, cuentas bancarias, correos, teléfonos, matrículas, domicilios, empresas, personas (también en campos separados de nombre y apellidos), números de expediente y registro y otros identificadores. La detección se basa en reglas y puede fallar por exceso o por defecto, en especial con nombres de persona, empresas y direcciones.
+Es una ayuda supervisada, no un sistema de anonimización automática. Puede dejar nombres, datos e identificadores sin detectar. No lee QR, imágenes ni PDF escaneados; puede omitir texto girado, gráficos, notas, comentarios, cabeceras, pies, enlaces y cambios registrados. El texto oculto puede aparecer visible. Las traducciones y los perfiles no españoles no han sido revisados por hablantes nativos; interfaz y perfil de detección están vinculados. No cubre todos los formatos de identificación, ni las notificaciones por anuncios ni los procedimientos de protección especial. Revisa la norma aplicable y el riesgo de reidentificación. No es un producto oficial ni certificado por la AEPD. Consulta `PRUEBAS.md` y `ALCANCE.md`.
 
-## Limitaciones conocidas
-- Los marcadores conservan siempre su forma española ([PERSONA_1], [DIRECCION_1]…) en todos los idiomas, para que un documento anonimizado en una lengua pueda recuperarse en otra. La tabla de equivalencias, su nombre de archivo y sus cabeceras sí se muestran en la lengua de la interfaz; las categorías se asocian a los marcadores por esa tabla.
-- Un bloque de firma electrónica o de código de verificación se elimina entero (también en inglés y francés).
-- Un identificador con formato reconocible y rótulo explícito (IBAN, NINO, SIREN, número de empresa…) se oculta aunque no supere la validación de sus dígitos de control.
-- Un nombre en minúsculas cuyo nombre de pila no figura en el repertorio se ofrece para revisar, no se oculta solo.
-- Las matrículas se ocultan, pero pueden clasificarse como identificador y no como matrícula en inglés y francés.
-- Un nombre desconocido, en minúsculas o sin tratamiento, rótulo ni contexto puede quedar visible sin aviso.
-- Un nombre de pila que también es una palabra corriente (Rosa, Pilar, Julio…) no se oculta solo en menciones posteriores: se ofrece para revisar.
-- Un apellido que aparece solo se sustituye por el marcador del nombre completo: al recuperar los datos vuelve el nombre completo, no el apellido suelto.
-- Un domicilio sin número y sin rótulo de domicilio no se oculta.
-- En euskera, algunas formas declinadas pueden quedar visibles (se avisa cuando es posible).
-- No lee PDF escaneados, ni PDF con contraseña, ni más de 400 páginas. No admite DOC, RTF ni ODP.
-- Las imágenes se omiten; pueden perderse formatos. En PDF la estructura se reconstruye y puede tener errores.
-- Probada en Chrome sobre Linux; parte de las pruebas, en los motores Firefox y WebKit. No probada en dispositivos reales.
+### Licencia, autoría y contacto
 
-## Archivos que genera y datos sensibles
-- Documento: `documento_anonimizado.docx`, `.odt`, `.html` o `.pdf`.
-- Tabla de equivalencias: `documento_CLAVE.csv`. **Contiene los datos reales.** No la comparta ni la suba a una IA.
-- Todos los documentos producen los mismos nombres: guarde cada documento con su tabla en una carpeta propia.
-- El portapapeles, el historial de descargas, las copias del sistema y el documento original quedan fuera del control de la herramienta.
+© 2026 Manuel Barrera Anglada · ORCID [0009-0000-8891-7021](https://orcid.org/0009-0000-8891-7021) · [El Canal](https://elcanal.es/). Software EUPL 1.2; componentes de terceros con sus propias licencias. Dirección y decisiones humanas: Manuel Barrera Anglada; asistencia de ChatGPT (OpenAI) y Claude (Anthropic), incluidos desarrollo, pruebas y revisión adversarial diferenciada. Las IA no son autoras. Véase `CREDITOS_Y_PROCEDENCIA.md`.
 
-## Privacidad
-El contenido se procesa dentro del navegador. La política de seguridad del archivo bloquea las conexiones de red que podría iniciar la propia aplicación. Solo se guardan en el navegador las preferencias de formato y de idioma. Ciérrelo al terminar.
+Contacto y sugerencias: **contacto@elcanal.es**. Sin soporte técnico ni compromiso de respuesta. No envíes documentos confidenciales, contraseñas ni archivos de recuperación. Software beta, sin garantía, en los términos de la licencia.
 
-## Descarga e identidad
-Al pie de la aplicación, «Descargar esta aplicación (HTML)» genera sin conexión un archivo idéntico byte a byte (mismo SHA-256). Requiere un navegador con `DecompressionStream`. En «Acerca de» figuran autoría, ORCID, DOI, licencia, procedencia y documentación.
+## Referencias
 
-## Licencia
-© 2026 Manuel Barrera Anglada. Licencia cedida con arreglo a la EUPL 1.2. Ver `LICENCIA.md` y `AVISOS_TERCEROS.md`.
+- [DOI de esta versión](https://doi.org/10.5281/zenodo.24919073) · [DOI de concepto (familia de versiones)](https://doi.org/10.5281/zenodo.24650079).
+- [Pre-release en GitHub](https://github.com/ulaulaygpt/herramientas-el-canal/releases/tag/v0.9.4-beta).
+- El HTML contiene el código operativo de F5n. [`fuente/`](fuente/README.md) es un archivo histórico, no una receta de construcción de F5n.

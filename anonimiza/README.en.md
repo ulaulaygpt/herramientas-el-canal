@@ -1,24 +1,20 @@
-# ANONIMIZA 0.7.0 beta · Replacement of sensitive data in documents
+# △ ANONIMIZA 0.9.4 beta
+## Reversible document pseudonymisation
 
-Manuel Barrera Anglada · ORCID 0009-0000-8891-7021 · △ El Canal
+ANONIMIZA is a free, independent, local proof of concept from El Canal. It helps users separate identifying data from document content, review proposed replacements, work on the resulting document, and restore recognised data using a locally held encrypted recovery file. It is not irreversible anonymisation, a certification of legal compliance, or a guarantee of complete detection. Pseudonymised documents may remain personal data.
 
-DOI of the work (all versions): 10.5281/zenodo.24650079.
+Open the standalone HTML in a compatible browser with WebCrypto. Load DOCX, ODT, text-based PDF, TXT, HTML or pasted text. Select an appropriate language and choose Protect. Review all proposed replacements, add missing items manually, and compare the entire output with the original even when there are no warnings. Save the treated document and encrypted `.anoeq` recovery file separately with a long, unique passphrase. Optionally include the original file. Never provide the recovery file, password or private report to an AI. Preserve every complete protection tag when working with AI. To recover, open the recovery file, enter the password, then choose the stored files or the treated/derived document. Explicitly close the recovery file afterwards.
 
-Local aid that replaces sensitive data in a document (text-based PDF, DOCX, ODT, TXT, HTML or pasted text) with placeholders, with manual review, and later restores the real data using an equivalence table. Single-file HTML application; content is processed inside the browser and is not sent to any server.
+The original file is available byte-for-byte only if included. Verified reconstruction refers to the extracted text, not the original file layout. Derived documents restore recognised complete tags only, not meaning or missing tags. Partial masks are not restorable by matching tags in derived documents.
 
-Eight language options, for interface and detection: Spanish, Galician, Catalan, Valencian, Basque, Aranese (Occitan), English and French. English covers United Kingdom and United States usage; French covers France, with some Quebec and Belgian cases. For the Spanish-language options, Spanish rules always apply together with the chosen language; English and French are independent profiles with their own identifiers (NINO, SSN, NIR, SIREN/SIRET…). In every option the other profiles suggest candidates for review in mixed documents and never replace anything on their own. **No competent human reviewer has checked the translations or detection rules other than Spanish.**
+Detection of names without a title or label is incomplete. English and French profiles are experimental; the selected interface language also controls the detection profile. Images, QR codes, scanned PDFs and various document elements are not covered. Hidden text may become visible. Full human review is required. See the Spanish detailed guide, scope and test report. There has been no external cryptographic audit, legal certification or native-speaker review. This is not an official product of any administration or data protection authority.
 
-## Limitations
-- Placeholders always keep their Spanish form ([PERSONA_1], [DIRECCION_1]…) in every language, so a document anonymised in one language can be restored in another. The equivalence table, its file name and its headers are shown in the interface language.
-- An electronic-signature or verification-code block is removed entirely.
-- An identifier with a recognisable format and an explicit label (IBAN, NINO, SIREN, company number…) is hidden even when its check digits do not validate.
-- A lower-case name whose first name is not in the repertoire is offered for review, not hidden automatically.
-- It does not guarantee anonymisation: the result is at most reversible pseudonymisation; data may go undetected or remain identifiable from context. Human review is mandatory.
-- Unknown names without a title, label or context may remain visible without warning. Possible items that were not hidden are listed for review; nothing in that list is replaced automatically.
-- A surname used alone is restored as the full name. A street without a number or an address label is not hidden.
-- Not tested with real documents. The equivalence table contains the real data and must not be shared.
-- No scanned or password-protected PDFs, nor PDFs over 400 pages. DOC, RTF and ODP are not supported; images are omitted.
-- Tested with Chrome on Linux, partly with the Firefox and WebKit engines. Not tested on real devices. Beta version, without warranty.
+© 2026 Manuel Barrera Anglada · [ORCID](https://orcid.org/0009-0000-8891-7021) · [El Canal](https://elcanal.es/). EUPL 1.2 for project software; third-party components keep their own licences. Human direction and decisions by Manuel Barrera Anglada; assistance from ChatGPT (OpenAI) and Claude (Anthropic), including development, testing and separate adversarial review. AI systems are not authors.
 
-## Licence and credits
-© 2026 Manuel Barrera Anglada. EUPL 1.2. Third-party components keep their own licences. Human direction: Manuel Barrera Anglada. AI assistance: Claude (Anthropic) in code development and testing; ChatGPT (OpenAI) in conceptual definition, operational direction and review. AI systems are not listed as authors.
+Contact and suggestions: contacto@elcanal.es. No technical support or commitment to respond. Do not send confidential documents, passwords or recovery files. Beta software, without warranty under the licence.
+
+## References
+
+- [Version DOI](https://doi.org/10.5281/zenodo.24919073) · [Concept DOI (all versions)](https://doi.org/10.5281/zenodo.24650079).
+- [GitHub pre-release](https://github.com/ulaulaygpt/herramientas-el-canal/releases/tag/v0.9.4-beta).
+- The HTML contains the code run by F5n. [`fuente/`](fuente/README.md) is historical and does not build F5n.

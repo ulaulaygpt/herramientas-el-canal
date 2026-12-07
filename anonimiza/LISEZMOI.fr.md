@@ -1,24 +1,25 @@
-# ANONIMIZA 0.7.0 beta · Remplacement de données sensibles dans des documents
+# △ ANONIMIZA 0.9.4 bêta
+**Pseudonymisation documentaire réversible · Protection documentaire locale.**
 
-Manuel Barrera Anglada · ORCID 0009-0000-8891-7021 · △ El Canal
+ANONIMIZA est une preuve de concept gratuite et indépendante d’El Canal. Le fichier `ANONIMIZA.html` s’ouvre dans un navigateur compatible, sans installation ni compte. Le traitement s’effectue localement : le contenu de vos documents n’est pas envoyé à nos serveurs.
 
-DOI de l'œuvre (toutes les versions) : 10.5281/zenodo.24650079.
-
-Aide locale qui remplace les données sensibles d'un document (PDF textuel, DOCX, ODT, TXT, HTML ou texte collé) par des marqueurs, avec relecture manuelle, puis permet de rétablir les données réelles à l'aide d'une table de correspondance. Un seul fichier HTML ; le contenu est traité dans le navigateur et n'est envoyé à aucun serveur.
-
-Huit options de langue, pour l'interface et la détection : espagnol, galicien, catalan, valencien, basque, aranais (occitan), anglais et français. L'anglais couvre les usages du Royaume-Uni et des États-Unis ; le français, ceux de la France, avec quelques cas du Québec et de la Belgique. Pour les options hispaniques, les règles de l'espagnol s'appliquent toujours avec la langue choisie ; l'anglais et le français sont des profils indépendants avec leurs propres identifiants (NINO, SSN, NIR, SIREN/SIRET…). Dans toutes les options, les autres profils proposent des candidats à relire dans les documents mixtes et ne remplacent jamais rien d'eux-mêmes. **Aucune personne compétente n'a relu les traductions ni les règles autres que l'espagnol.**
+## Utilisation
+1. Ouvrez le fichier HTML et importez un DOCX, ODT, PDF textuel, TXT, HTML, ou collez le texte.
+2. Relisez le document. Confirmez ou corrigez chaque remplacement. Une protection partielle n’est disponible que lorsqu’une règle le prévoit.
+3. Enregistrez le document traité et le fichier de récupération chiffré `.anoeq`, protégé par une phrase secrète robuste. Si vous choisissez d’y inclure le fichier original, vous pourrez le télécharger lors de la récupération.
+4. Si vous utilisez un service d’IA, conservez chaque balise complète. Ne transmettez ni la phrase secrète, ni le fichier de récupération, ni un rapport privé. Seules les balises reconnues peuvent être rétablies dans un document dérivé. Le rétablissement du texte ne restaure pas la mise en page d’origine.
 
 ## Limites
-- Les marqueurs gardent toujours leur forme espagnole ([PERSONA_1], [DIRECCION_1]…) dans toutes les langues, afin qu'un document anonymisé dans une langue puisse être rétabli dans une autre. La table de correspondance, son nom de fichier et ses en-têtes s'affichent dans la langue de l'interface.
-- Un bloc de signature électronique ou de code de vérification est supprimé en entier.
-- Un identifiant au format reconnaissable et portant un intitulé explicite (IBAN, NINO, SIREN, numéro d'entreprise…) est masqué même si ses chiffres de contrôle ne sont pas valides.
-- Un nom en minuscules dont le prénom ne figure pas au répertoire est proposé à la relecture, non masqué automatiquement.
-- L'anonymisation n'est pas garantie : le résultat est au mieux une pseudonymisation réversible. La relecture humaine est obligatoire.
-- Un nom inconnu sans civilité, intitulé ni contexte peut rester visible sans avertissement. Les données possibles non masquées sont proposées à la relecture ; rien n'y est remplacé automatiquement.
-- Un nom de famille isolé est rétabli sous la forme du nom complet. Une rue sans numéro ni intitulé d'adresse n'est pas masquée.
-- Non testée sur des documents réels. La table de correspondance contient les données réelles et ne doit pas être partagée.
-- Pas de PDF numérisés, protégés ou de plus de 400 pages. DOC, RTF et ODP ne sont pas pris en charge ; les images sont omises.
-- Testée avec Chrome sous Linux, en partie avec les moteurs Firefox et WebKit. Non testée sur des appareils réels. Version bêta, sans garantie.
+- La détection des noms sans titre ni libellé est incomplète. Des données peuvent rester visibles ou identifiables par le contexte. Relisez le texte entier avant tout partage, même sans avertissement.
+- Les images, QR codes et PDF numérisés ne sont pas lus. Des éléments du document peuvent être omis ; du texte auparavant masqué peut devenir visible.
+- Huit langues d’interface ; profils de détection anglais et français expérimentaux ; traductions non relues par des locuteurs natifs. Il n’y a ni garantie d’anonymisation irréversible, ni certification de conformité.
+- F5n : essai indépendant sur données synthétiques, WebCrypto natif sous Chromium. Firefox, WebKit et les 2 153 cas historiques n’ont pas été retestés sur F5n. Voir `PRUEBAS.md` dans le ZIP de documentation.
+- Logiciel bêta, sans garantie ni assistance technique. Contact et suggestions : contacto@elcanal.es. N’envoyez pas de documents confidentiels, mots de passe ou fichiers de récupération.
 
-## Licence et crédits
-© 2026 Manuel Barrera Anglada. Licence EUPL 1.2. Les composants tiers conservent leurs licences. Direction humaine : Manuel Barrera Anglada. Assistance par IA : Claude (Anthropic) pour le code et les tests ; ChatGPT (OpenAI) pour la définition conceptuelle, la direction opérationnelle et la relecture. Les systèmes d'IA ne figurent pas comme auteurs.
+## Édition et intégrité
+- HTML exact F5n : 3 678 595 octets.
+- SHA-256 : `296f20715e0b2d4550595e804ce43668bc18c1cb201511be9795be2a0baddc92`.
+- [Prépublication GitHub](https://github.com/ulaulaygpt/herramientas-el-canal/releases/tag/v0.9.4-beta) : le HTML distribué est identique.
+
+- [DOI de la version](https://doi.org/10.5281/zenodo.24919073) · [DOI du concept (ensemble des versions)](https://doi.org/10.5281/zenodo.24650079).
+- Le HTML contient le code exécuté par F5n. Le dossier [`fuente/`](fuente/README.md) est historique et ne permet pas de construire F5n.

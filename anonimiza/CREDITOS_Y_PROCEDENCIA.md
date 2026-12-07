@@ -32,4 +32,12 @@ El titular ha declarado que el código se ha hecho con asistencia de IA contrata
 - Ninguna persona competente ha revisado el inglés, el francés ni las demás lenguas distintas del castellano.
 - Se parte de la edición 0.5.0 beta (SHA-256 `5507c30fd898865e88d6da6d1889072a71e6ba7ef48149f29587db42c9dc53af`).
 
-**PTC:** la declaración de esta edición se genera con validator.es sobre el archivo definitivo y lo acompaña como archivo aparte en el depósito. DOI de la obra: 10.5281/zenodo.24650079.
+**PTC de 0.7.0 beta:** la declaración de esa edición se genera con validator.es sobre el archivo definitivo y lo acompaña como archivo aparte en el depósito. DOI de la obra: 10.5281/zenodo.24650079.
+
+## Edición 0.9.4 beta · F5n (07/12/2026)
+- Manuel Barrera Anglada: dirección, decisiones y revisión humana editorial y funcional parcial; ratificación de la declaración PTC y publicación en Zenodo.
+- ChatGPT (OpenAI): asistencia de coordinación, implementación y controles, incluido el cierre editorial de F5n.
+- Claude (Anthropic): asistencia al desarrollo, pruebas y revisión adversarial independiente de F5m y contraste de F5n.
+- Rantamplan (OpenAI): verificación de integridad, preparación y validación del PTC de archivo exacto y cotejo de las descargas públicas.
+- La declaración y su paquete de verificación están en el [depósito de esta edición](https://doi.org/10.5281/zenodo.24919073); [DOI de concepto](https://doi.org/10.5281/zenodo.24650079). La validación no certifica el contenido, la seguridad ni la autoría.
+- El HTML autónomo contiene los scripts que se ejecutan. [`fuente/`](fuente/README.md) conserva el árbol histórico y no es una fuente de compilación de F5n.

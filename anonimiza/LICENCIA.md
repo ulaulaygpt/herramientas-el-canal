@@ -1,4 +1,4 @@
-# Licencia de ANONIMIZA 0.5.0 beta
+# Licencia de ANONIMIZA 0.9.4 beta
 
 © 2026 Manuel Barrera Anglada.
 

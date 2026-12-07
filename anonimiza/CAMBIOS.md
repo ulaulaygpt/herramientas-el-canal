@@ -1,5 +1,16 @@
 # Cambios
 
+## 0.9.4 beta · F5n (07/12/2026)
+
+- Protección de localizadores documentales, identificadores y nombres en contextos acotados; avisos de cobertura incompleta y límites de extracción. No detección exhaustiva.
+- Integridad de recuperación y contraste de texto, contenedor de recuperación cifrado `.anoeq`, conservación opcional de original exacto y descarga diferenciada de tratado/original/informe; recuperación en documentos derivados con marcadores completos.
+- Entrada común para documento o archivo de recuperación; selección integrada de documento derivado; protección contra callbacks obsoletos en apertura y cierre de correspondencias; ayuda copiable para trabajar con IA.
+- Ocho idiomas, DOI de versión público en Zenodo, metadatos de indexación y favicon triangular, autodescarga autónoma con identidad exacta.
+- Cierre editorial F5n: identidad visual **ANONIMIZA — Seudonimización documental reversible**; conserva subtítulo de protección local, iconos, colores y funcionalidad. Contacto y sugerencias, sin soporte ni compromiso de respuesta. Prueba de concepto.
+- Contraste adversarial ANO-019 sobre F5m, apto con condiciones; control de delta editorial sobre F5n. Las limitaciones se documentan en `ALCANCE.md` y `PRUEBAS.md`.
+
+Pendientes para otra versión: detección nominal generalizada e invertida/fragmentada, variantes de IBAN, perfiles lingüísticos independientes de interfaz, cobertura EN/FR, avisos más directos y fortaleza de contraseña, extracción documental, precisión de recuentos en derivados, límites y perfiles normativos por jurisdicción. No son promesas de calendario o soporte.
+
 ## 0.7.0 beta (diciembre de 2026) · edición internacional: inglés y francés
 - Dos nuevas opciones: English (Reino Unido y Estados Unidos) y Français (Francia, con algún caso de Quebec y Bélgica), con interfaz, ayuda, avisos y perfil propios; ocho opciones en total. Perfiles independientes (sin reglas del castellano).
 - Identificadores: NINO, IVA y número de empresa británicos; SSN, ITIN y EIN; NIR, SIREN, SIRET, IVA francés y número BCE belga; pasaporte y permiso de conducir; teléfonos del Reino Unido, Estados Unidos, Francia y Bélgica; matrículas británicas y francesas. Con formato reconocible y rótulo se ocultan aunque no validen los dígitos de control (también IBAN).

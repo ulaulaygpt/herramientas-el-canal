@@ -1,12 +1,20 @@
 cff-version: 1.2.0
-message: "Si utiliza esta aplicación, cítela con estos datos."
-title: "ANONIMIZA · Sustitución de datos sensibles en documentos"
-version: "0.7.0 beta"
-type: software
+message: "Cite esta edición utilizando su DOI de versión."
+title: "ANONIMIZA: Seudonimización documental reversible"
 authors:
   - family-names: "Barrera Anglada"
     given-names: "Manuel"
     orcid: "https://orcid.org/0009-0000-8891-7021"
-doi: "10.5281/zenodo.24650079"
+version: "0.9.4-beta"
 license: EUPL-1.2
-date-released: "2026-12-02"
+date-released: "2026-12-07"
+doi: "10.5281/zenodo.24919073"
+repository-code: "https://github.com/ulaulaygpt/herramientas-el-canal/tree/main/anonimiza"
+url: "https://elcanal.es/herramientas/anonimiza/"
+type: software
+keywords:
+  - pseudonymisation
+  - privacy
+  - local processing
+  - human-AI collaboration
+  - document protection
